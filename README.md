@@ -88,12 +88,24 @@ Versioned loosely as `major.minor` — major for structural/licensing changes, m
 - **v0.2 — 2026-06-27** — Added the BNI biography sheet as a subpage (`bni-bio.html`)
 - **v0.1 — 2026-06-27** — Extracted shared styles into `landing-style.css`, standardized the entry file as `index.html`, initial landing page commit
 
+## Run locally
+
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000    # http://localhost:8000
+```
+
+Deploys to Cloudflare Workers static assets with `npx wrangler deploy` (see `wrangler.jsonc`; `.assetsignore` keeps repo files off the site).
+
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
 
-- Community Edition — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
-- Commercial License — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
 
 ---
 
