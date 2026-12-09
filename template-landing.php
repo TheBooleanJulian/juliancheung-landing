@@ -4,538 +4,588 @@
  *
  * ============================================================
  *  CONTENT — edit everything in this block freely.
- *  The HTML/CSS below never needs to be touched.
+ *  The HTML below mirrors index.html; styles live in landing-style.css.
+ *
+ *  Theme files this template expects (in the active theme's root):
+ *    landing-style.css
+ *    assets/hero-julian.png
+ *    assets/juliancheung-logo.png
+ *
+ *  Icons: any 'icon' value is an id from the SVG sprite further down
+ *  (camera, code, cap, chip, pad, net, brush, gear, star, moonc, music,
+ *  cube, rocket, sparkle, layers, frame, gauge, train, cup, mic, book,
+ *  school, target, box, alert, grid, check, arrow, sun, briefcase, insta,
+ *  send, pen, trophy, chart, users, compass).
  * ============================================================
  */
 
 // ── HERO ────────────────────────────────────────────────────
-$hero_eyebrow  = 'Singapore';
-$hero_first    = 'Julian';
-$hero_last     = 'Cheung Jun Yan';
-$hero_tagline  = 'Operating at the intersection of technical precision and creative expression — through a camera, a terminal, and a classroom.';
-$hero_roles    = ['Photographer', 'Educator', 'Solopreneur', 'Bot Builder'];
-$hero_cta_primary   = ['label' => 'View My Work',  'href' => '#accurova'];
-$hero_cta_secondary = ['label' => 'Get In Touch',  'href' => '#contact'];
+$hero_eyebrow  = 'Singapore · NUS Engineering · SME500 2026';
+$hero_wordmark = 'Julian Cheung';
+$hero_name     = 'Julian Cheung Jun Yan';
+$hero_title    = 'The Systems-Oriented Creator';
+$hero_roles    = ['Photographer', 'Developer', 'Educator', 'Systems builder', 'Astrophotographer', 'Game maker'];
+$hero_cta_primary   = ['label' => 'Message Me',        'href' => '#contact'];
+$hero_cta_secondary = ['label' => 'See What I Build',  'href' => '#projects'];
+$bni_url = 'https://juliancheung.com/bni-bio.html';
+
+// ── HERO PLANETS (clickable orbit satellites) ───────────────
+// 'go' is the small hint shown on hover; 'external' opens a new tab;
+// 'filter' pre-selects a portfolio filter (create|biz|auto|play);
+// 'magenta' => true marks the one special planet (use for one only).
+$planets = [
+    ['icon' => 'camera', 'label' => 'Photography',     'go' => 'accurova.com ↗',         'href' => 'https://www.accurova.com', 'external' => true],
+    ['icon' => 'code',   'label' => 'Software',        'go' => 'thebooleanjulian.dev ↗', 'href' => 'https://thebooleanjulian.dev', 'external' => true],
+    ['icon' => 'cap',    'label' => 'Teaching',        'go' => 'tutoring ↓',             'href' => '#education'],
+    ['icon' => 'chip',   'label' => 'AI & Automation', 'go' => 'projects ↓',             'href' => '#projects', 'filter' => 'auto', 'magenta' => true],
+    ['icon' => 'pad',    'label' => 'Games',           'go' => 'projects ↓',             'href' => '#projects', 'filter' => 'play'],
+    ['icon' => 'net',    'label' => 'Networking',      'go' => 'BNI profile →',          'href' => $bni_url],
+];
+$orbit_seconds = 32; // one full lap; planets are spaced evenly around it
 
 // ── CRED STRIP ──────────────────────────────────────────────
-// Each item: ['num' => '...', 'label' => '...']
 $cred_items = [
-    ['num' => '1000+',             'label' => 'Shoots Delivered'],
-    ['num' => '5.0',               'label' => 'Google Rating'],
-    ['num' => '🏆',                'label' => 'Singapore SME500 Award 2026'],
-    ['num' => 'NUS',               'label' => 'Engineering Graduate'],
-    ['num' => 'BNI',               'label' => 'Crescendo Member'],
-    ['num' => '8+',                'label' => 'Years in Photography'],
-    ['num' => '3',                 'label' => 'Concurrent Ventures'],
-    ['num' => 'Straits Times',     'label' => 'Featured'],
-    ['num' => 'Lianhe Zaobao',     'label' => 'Featured'],
-    ['num' => 'Asia Business Show','label' => '2024 Exhibitor'],
+    ['num' => '900+',          'label' => 'Shoots Delivered'],
+    ['num' => '5.0 ★',         'label' => 'Google Rating'],
+    ['num' => 'SME500',        'label' => 'Singapore Award 2026'],
+    ['num' => 'NUS',           'label' => 'BEng Materials Science & Engineering'],
+    ['num' => '9+',            'label' => 'Years in Photography'],
+    ['num' => '11',            'label' => 'Projects in the Portfolio'],
+    ['num' => 'BNI',           'label' => 'Crescendo Member'],
+    ['num' => 'Straits Times', 'label' => 'Featured'],
+    ['num' => 'Lianhe Zaobao', 'label' => 'Featured'],
+];
+
+// ── WHO I AM: two halves ────────────────────────────────────
+$halves_title = 'An Artist and an Engineer';
+$halves_sub   = 'Two instincts, one practice. Most of what I make uses both.';
+$halves_fuse  = ['label' => "Systems\nThinking", 'note' => 'Turn a recurring problem into a reusable system'];
+$halves = [
+    'artist' => [
+        'icon' => 'brush', 'title' => 'The Artist', 'desc' => 'Aesthetics, storytelling, the decisive moment.',
+        'chips' => [['camera','Portraits'], ['users','Events'], ['sparkle','Cosplay'], ['moonc','Astrophotography'], ['music','Vocaloid & Miku'], ['pen','Visual identity']],
+    ],
+    'engineer' => [
+        'icon' => 'gear', 'title' => 'The Engineer', 'desc' => 'Systems, automation, things that hold up in real conditions.',
+        'chips' => [['code','Python'], ['chip','AI agents'], ['gear','Automation'], ['layers','Web apps'], ['pad','Godot games'], ['cube','Minecraft automation'], ['rocket','Spaceflight']],
+    ],
+];
+
+// ── ECOSYSTEM (exactly four nodes) ──────────────────────────
+$eco_title = 'One Direction, Four Worlds';
+$eco_sub   = 'Separate ventures that share the same tools, skills and infrastructure.';
+$eco_ring  = 'Shared infrastructure · automation · assets · marketing · ops';
+$eco_hub   = "Creative\ndirection";
+$eco_nodes = [
+    ['icon' => 'camera', 'title' => 'Creative economy', 'tags' => ['Accurova', 'Photobooth', 'Graphene']],
+    ['icon' => 'cap',    'title' => 'Education',        'tags' => ['Educare4u', 'Upteach']],
+    ['icon' => 'chip',   'title' => 'Technology',       'tags' => ['Cyborg Juliana', 'Bots', 'Web apps']],
+    ['icon' => 'pad',    'title' => 'Creative IP',      'tags' => ['Games', 'Music tools']],
+];
+
+// ── METHOD ──────────────────────────────────────────────────
+$method_title = 'Reliable Beats Ideal';
+$method_sub   = "The same five steps, whether it's a shoot, a codebase or a lesson plan.";
+$method_steps = [
+    ['icon' => 'target', 'title' => 'Define',       'desc' => 'What does success look like?'],
+    ['icon' => 'box',    'title' => 'Inventory',    'desc' => 'Gear, skills, budget, infra.'],
+    ['icon' => 'alert',  'title' => 'Constrain',    'desc' => 'What could stop it?'],
+    ['icon' => 'grid',   'title' => 'Design',       'desc' => 'A system that works within limits.'],
+    ['icon' => 'check',  'title' => 'Build & Test', 'desc' => 'Make it real. Make it hold.'],
+];
+// Case file: a title plus one cell per step, in the same order
+$method_case = [
+    'title' => 'ISS transit capture',
+    'cells' => ['Catch the station crossing, sharp', 'Nikon D850 · 70–300mm', 'RAW buffer · card write speed', 'Settings the kit can sustain', 'Reliable capture, not theoretical best'],
+];
+
+// ── PROJECTS ────────────────────────────────────────────────
+// 'cats': any of create | biz | auto | play. 'live' adds a Live badge.
+// 'href' makes the tile a link (opens in a new tab).
+$projects_title = "Things I'm Building";
+$projects_sub   = 'Tools and systems that help people create, manage or experience something.';
+$project_filters = ['all' => 'All', 'create' => 'Create', 'biz' => 'Business', 'auto' => 'Automate', 'play' => 'Play'];
+$projects = [
+    ['icon' => 'camera', 'name' => 'Accurova',       'desc' => 'Portrait, product and event photography.',  'tag' => 'Photography',     'cats' => 'create biz', 'live' => true, 'href' => 'https://www.accurova.com'],
+    ['icon' => 'layers', 'name' => 'Graphene',       'desc' => 'Layer-based design editor in the browser.',  'tag' => 'Creative app',    'cats' => 'create biz', 'live' => true, 'href' => 'https://graphene.accurova.com'],
+    ['icon' => 'frame',  'name' => 'Photobooth',     'desc' => 'Digital souvenirs for visitors and events.', 'tag' => 'Tourism tech',    'cats' => 'create biz'],
+    ['icon' => 'gauge',  'name' => 'LumaMeter',      'desc' => 'Light measurement for photographers.',       'tag' => 'Photo · software','cats' => 'create auto'],
+    ['icon' => 'chip',   'name' => 'Cyborg Juliana', 'desc' => 'AI-agent and automation infrastructure.',    'tag' => 'AI · infra',      'cats' => 'auto'],
+    ['icon' => 'school', 'name' => 'Educare4u',      'desc' => 'Tutoring for international students.',       'tag' => 'Education',       'cats' => 'biz'],
+    ['icon' => 'book',   'name' => 'Upteach',        'desc' => 'A platform for tutors.',                     'tag' => 'EdTech',          'cats' => 'biz auto'],
+    ['icon' => 'rocket', 'name' => 'No Safe Orbit',  'desc' => 'Engineering-first hard sci-fi game.',        'tag' => 'Godot',           'cats' => 'play'],
+    ['icon' => 'train',  'name' => 'StationMasta',   'desc' => 'Management simulation.',                     'tag' => 'Game',            'cats' => 'play'],
+    ['icon' => 'cup',    'name' => 'Lim Kopi Lah',   'desc' => 'Idle F&B management game.',                  'tag' => 'Game',            'cats' => 'play'],
+    ['icon' => 'mic',    'name' => 'SeeYourVoice',   'desc' => 'See your voice mapped onto a keyboard.',     'tag' => 'Music · voice',   'cats' => 'play auto', 'live' => true],
+    ['icon' => 'code',   'name' => 'And more…',      'desc' => 'Bots, pipelines and tools at TheBooleanJulian.', 'tag' => 'thebooleanjulian.dev', 'cats' => 'auto create biz play', 'href' => 'https://thebooleanjulian.dev'],
 ];
 
 // ── VENTURES ────────────────────────────────────────────────
-// 'type' controls the accent colour: 'photo' | 'code' | 'edu'
+// 'id' is the anchor (the Teaching planet links to #education).
+$ventures_title = 'Where the Work Ships';
 $ventures = [
     [
-        'icon'  => '📸',
-        'type'  => 'photo',
-        'name'  => 'Accurova',
-        'badge' => 'Photography & Digital Media',
-        'desc'  => 'Premium photography brand with 1000+ shoots, a 5.0 Google rating, and the 2026 Singapore SME500 Award. Covering corporate events, cosplay, portraits, maternity, astrophotography, and brand campaigns — each shot built on accuracy and a genuine eye.',
-        'pills' => ['Nikon D850', 'AI-Enhanced Workflow', 'Corporate Events', 'Cosplay', 'Astrophotography'],
+        'id' => 'photography', 'icon' => 'camera', 'name' => 'Accurova', 'kicker' => 'Photography & media',
+        'stats' => [['900+','Shoots'], ['5.0★','Google rating'], ['9+','Years'], ['678k','Maps views']],
+        'media' => [['trophy','SME500 2026'], ['','Straits Times'], ['','Lianhe Zaobao'], ['','Asia Business Show']],
+        'chips' => ['Portraits', 'Products', 'Events', 'Cosplay', 'Astro'],
+        'cta'   => ['label' => 'Visit Accurova', 'href' => 'https://www.accurova.com', 'external' => true],
     ],
     [
-        'icon'  => '⌨️',
-        'type'  => 'code',
-        'name'  => 'TheBooleanJulian',
-        'badge' => 'Software & Automation',
-        'desc'  => 'Python-first developer identity building Telegram bots, AI pipelines, and automation tools — from an astrophotography RAW processing engine (AstroForge) to a fleet of AI-powered bots, CI/CD workflows, and an in-progress AI automation course.',
-        'pills' => ['Python', 'Telegram Bots', 'FastAPI', 'Claude API', 'Zeabur / GitHub'],
+        'id' => 'software', 'icon' => 'code', 'name' => 'TheBooleanJulian', 'kicker' => 'Software & automation',
+        'stats' => [['Python','First, always'], ['AI','Agents & pipelines'], ['Bots','Telegram fleet'], ['Edge','Cloudflare Workers']],
+        'media' => [],
+        'chips' => ['Telegram bots', 'AI workflows', 'Web apps', 'Business automation'],
+        'cta'   => ['label' => 'Visit TheBooleanJulian', 'href' => 'https://thebooleanjulian.dev', 'external' => true],
     ],
     [
-        'icon'  => '📐',
-        'type'  => 'edu',
-        'name'  => 'Educare4u',
-        'badge' => 'Private Tuition · Science & Maths',
-        'desc'  => 'Private tutor for Primary and Secondary Science and Mathematics, operating under the Educare4u platform. AI-assisted personalised lesson planning and adaptive learning techniques — turning complex concepts into clear, confident understanding.',
-        'pills' => ['Primary Maths and Science', 'O-Level Maths and Sciences', 'AI-Assisted Planning'],
+        'id' => 'education', 'icon' => 'cap', 'name' => 'Tutoring', 'kicker' => 'Educare4u · Upteach',
+        'stats' => [['Pri–Sec','Levels'], ['2023','Teaching since'], ['1:1','& centre classes'], ['AI','Lesson planning']],
+        'media' => [],
+        'chips' => ['Maths', 'Science', 'English', 'AEIS', 'CAT4', 'O-Level Physics & Chem'],
+        'cta'   => ['label' => 'Ask About Lessons', 'href' => '#contact'],
     ],
 ];
 
-// ── ACCUROVA STATS ───────────────────────────────────────────
-$accurova_stats = [
-    ['num' => '1000+','label' => 'Shoots Delivered'],
-    ['num' => '5.0',  'label' => 'Google Rating'],
-    ['num' => '8+',   'label' => 'Years Experience'],
-    ['num' => '678k', 'label' => 'Google Maps Views'],
+// ── JOURNEY ─────────────────────────────────────────────────
+$journey_title = 'From Hobby to Ecosystem';
+$journey = [
+    ['icon' => 'camera',    'year' => '2017', 'text' => 'Picks up a camera'],
+    ['icon' => 'gear',      'year' => '2018', 'text' => 'NUS Materials Science & Engineering'],
+    ['icon' => 'briefcase', 'year' => '2021', 'text' => 'First paying client'],
+    ['icon' => 'chip',      'year' => '2022', 'text' => 'Engineer at Micron'],
+    ['icon' => 'cap',       'year' => '2023', 'text' => 'Tutoring, then Educare4u'],
+    ['icon' => 'star',      'year' => '2024', 'text' => 'Accurova registered'],
+    ['icon' => 'code',      'year' => '2025', 'text' => 'A breakup, turned into TheBooleanJulian'],
+    ['icon' => 'trophy',    'year' => '2026', 'text' => 'SME500 · BNI Crescendo'],
 ];
 
-// ── ACCUROVA SERVICES ────────────────────────────────────────
-$accurova_services = [
-    [
-        'title' => 'Corporate & Event Photography',
-        'desc'  => 'Conferences, networking events, product launches, brand activations — the moments that matter for your business.',
-    ],
-    [
-        'title' => 'Cosplay & Portrait Sessions',
-        'desc'  => 'Dynamic angles, patient collaboration, and a genuine love for the craft — making your character come alive on camera.',
-    ],
-    [
-        'title' => 'Astrophotography',
-        'desc'  => 'Deep-sky imaging and nightscape photography, powered by a custom-built Python processing pipeline (AstroForge).',
-    ],
-    [
-        'title' => 'Maternity & Lifestyle',
-        'desc'  => 'Gentle, real, and beautifully composed — capturing the moments you\'ll want to print and frame.',
-    ],
+// ── ROAD AHEAD ──────────────────────────────────────────────
+$road_title = 'Building Accurova to Last';
+$road_sub   = 'From taking every photo myself to running a studio that runs well.';
+$road = [
+    ['icon' => 'chart',   'title' => 'Establish', 'items' => ['Consistent bookings', 'Stronger marketing', 'Standard delivery']],
+    ['icon' => 'school',  'title' => 'Studio',    'items' => ['A dedicated space', 'Studio rental', 'Repeatable post-production']],
+    ['icon' => 'users',   'title' => 'Team',      'items' => ['A small crew', 'Shared marketing & admin', 'Shared editing']],
+    ['icon' => 'compass', 'title' => 'Direct',    'items' => ['Lead the vision', 'Build new products', 'More creative work']],
 ];
 
-$accurova_award     = '🏆 Singapore SME500 Award 2026 · by ATC';
-$accurova_media     = ['Straits Times', 'Lianhe Zaobao', 'Asia Business Show 2024'];
-$accurova_website   = 'https://www.accurova.com';
-$accurova_contact   = 'https://www.accurova.com/contact/';
-
-// ── TECH STACK PILLS ─────────────────────────────────────────
-$tech_stack = ['Python', 'FastAPI', 'Node.js', 'Claude API', 'GitHub Actions', 'Docker', 'Zeabur', 'SQLite', 'React', 'pyannote', 'OpenCV'];
-
-// ── PROJECTS ─────────────────────────────────────────────────
-// 'status': '' for shipped, 'In Progress' for WIP
-$projects = [
-    [
-        'icon'   => '🔭',
-        'name'   => 'AstroForge',
-        'tag'    => 'Python · FastAPI',
-        'desc'   => 'Full Python astrophotography RAW-to-JPG processing pipeline. 7-stage processing engine, FastAPI backend, vanilla JS frontend, deployed via Docker on Zeabur.',
-        'stack'  => ['rawpy', 'Pillow', 'FastAPI', 'Zeabur'],
-        'status' => '',
-    ],
-    [
-        'icon'   => '🎙️',
-        'name'   => 'MeetingScribe',
-        'tag'    => 'AI · CLI',
-        'desc'   => 'Python CLI transcription tool using faster-whisper and pyannote speaker diarization, with Claude-powered executive summaries for meetings.',
-        'stack'  => ['faster-whisper', 'pyannote', 'Claude API'],
-        'status' => '',
-    ],
-    [
-        'icon'   => '🤖',
-        'name'   => 'MonitoringMiku',
-        'tag'    => 'Telegram · DevOps',
-        'desc'   => 'Meta-bot monitoring an entire Telegram bot fleet. Integrates Zeabur GraphQL API, GitHub API, and AI-powered log diagnosis in real time.',
-        'stack'  => ['python-telegram-bot', 'GraphQL', 'GitHub API'],
-        'status' => '',
-    ],
-    [
-        'icon'   => '🃏',
-        'name'   => 'MiguQuest',
-        'tag'    => 'Gamification',
-        'desc'   => 'Gamified task manager Telegram bot with Miku theme, XP/streaks, Google Calendar integration, SQLite, and APScheduler.',
-        'stack'  => ['SQLite', 'APScheduler', 'Google Calendar API'],
-        'status' => '',
-    ],
-    [
-        'icon'   => '🐟',
-        'name'   => 'FishLens',
-        'tag'    => 'Computer Vision',
-        'desc'   => 'Beginner-friendly Python computer vision teaching project for a coding student, using OpenCV to make learning visual and hands-on.',
-        'stack'  => ['Python', 'OpenCV', 'Teaching'],
-        'status' => 'In Progress',
-    ],
-];
-
-// ── COMMUNITY CARDS ──────────────────────────────────────────
-$community_cards = [
-    [
-        'icon'  => '🎓',
-        'title' => 'NUS Engineering',
-        'desc'  => 'Graduate of the NUS College of Design and Engineering — where the precision of engineering met a love of visual media and astronomy.',
-        'items' => [
-            'NUS Astronomical Society · Exco: Astronomy Head / Ops Head (2018–2022)',
-            'NUS Formula SAE Electric Team · 2.5-year project',
-            'NUS Photographic Society · captureRVRC events',
-            'AstroChallenge co-organiser (200+ secondary/JC participants)',
-            'NUS Toastmasters · Japanese Studies Society',
-        ],
-    ],
-    [
-        'icon'  => '🤝',
-        'title' => 'BNI Crescendo Chapter',
-        'desc'  => 'Active member of one of Singapore\'s largest and longest-standing BNI chapters — a 17-year-old, 50+ member professional networking community with multiple national chapter awards.',
-        'badge' => '📸 Chapter Photographer & Active Referral Member',
-        'items' => [
-            'BNI Chapter of the Year — 2015, 2016, 2017 (3 consecutive years)',
-            'Titanium Chapter Award — 2018',
-            'Built member photo archive for the chapter',
-        ],
-    ],
-    [
-        'icon'  => '📚',
-        'title' => 'Private Tutor',
-        'desc'  => 'Tutoring Primary and Secondary students in Science and Mathematics at EduCare4u — an award-winning Singapore education management company serving foreign students since 2002.',
-        'items' => [
-            'Primary 3–6 Mathematics & Science',
-            'O-Level Physics, Chemistry',
-            'AI-assisted personalised lesson planning',
-            'Adaptive learning techniques and custom materials',
-        ],
-    ],
-    [
-        'icon'  => '🌟',
-        'title' => 'Interests & Creative World',
-        'desc'  => 'The offscreen world that fuels everything: anime, cosplay photography, figure collecting, astrophotography under dark skies, and a deep obsession with Hatsune Miku and Vocaloid culture.',
-        'items' => [
-            'Anime · 486+ completed entries (MyAnimeList: Baka09ball)',
-            'Cosplay photographer & community figure',
-            'Pixiv · 13,000+ bookmarks',
-            'Hatsune Miku figure collector · Instagram: @cyan39miku',
-            'Astrophotography · Nikon D850 nightscapes',
-        ],
-    ],
-];
-
-// ── TESTIMONIALS ─────────────────────────────────────────────
+// ── TESTIMONIALS ────────────────────────────────────────────
 $testimonials = [
-    [
-        'quote'  => 'Julian is a long-time photographer of mine, and a friend. Even with his affordable rates, he constantly upgrades his equipment and researches advanced photography techniques. His dedication to clients has been steadfast. Highly recommended!',
-        'person' => 'Wah Qi Le',
-        'role'   => 'Wahsoshiok',
-    ],
-    [
-        'quote'  => 'A fantastic job at taking dynamic and well-timed photographs to really bring out the essence of the character I\'m cosplaying. Very helpful and patient — especially since I am shy and inexperienced behind the camera.',
-        'person' => 'ZY',
-        'role'   => 'Cosplayer',
-    ],
-    [
-        'quote'  => 'Julian was a great photographer to work with. His passion and professionalism can be seen in the quality photos he took. My associates and I will continue to engage his services in the future.',
-        'person' => 'Abdul Qayyum',
-        'role'   => 'NUS Political Association',
-    ],
-    [
-        'quote'  => 'Great communication, super easy to work with. Takes the cosplayer\'s opinion into consideration when planning. Perhaps because he does tutoring — very good at explaining things too. A great shoot!',
-        'person' => 'Babbit',
-        'role'   => 'Cosplayer',
-    ],
-    [
-        'quote'  => 'We have engaged Julian for photography and were very pleased with what he captured. Although he might not be familiar with beauty events, he was proactive and quick in learning. Meticulous and responsible. Would definitely engage again.',
-        'person' => 'Xie Jingyi',
-        'role'   => 'BREAVACO',
-    ],
-    [
-        'quote'  => 'The photos turned out beautiful — some of them so beautiful we want to print and frame them. You have been really sweet, kind and patient. Thank you for all your efforts!',
-        'person' => 'Nilima',
-        'role'   => 'Maternity Client',
-    ],
+    ['quote' => 'Even with his affordable rates, he constantly upgrades his equipment and researches advanced techniques. Highly recommended.', 'initials' => 'WQ', 'name' => 'Wah Qi Le', 'role' => 'Wahsoshiok'],
+    ['quote' => 'Great communication, super easy to work with. Perhaps because he does tutoring — very good at explaining things too!', 'initials' => 'BB', 'name' => 'Babbit', 'role' => 'Cosplayer'],
+    ['quote' => 'The photos turned out so beautiful we want to print and frame them.', 'initials' => 'N', 'name' => 'Nilima', 'role' => 'Maternity client'],
 ];
 
-// ── CONTACT LINKS ────────────────────────────────────────────
+// ── CONTACT ─────────────────────────────────────────────────
+$contact_title = "Let's Build Something\nThat Works";
+$contact_sub   = 'Photos that communicate, systems that scale, or lessons that finally click.';
+$contact_cta_primary   = ['label' => 'Book a Discovery Call', 'href' => 'https://www.accurova.com/contact/'];
+$contact_cta_secondary = ['label' => 'View Portfolio',        'href' => 'https://www.accurova.com'];
 $contact_links = [
-    ['icon' => '📸', 'label' => 'Accurova Photography',  'handle' => 'accurova.com',           'url' => 'https://www.accurova.com'],
-    ['icon' => '💼', 'label' => 'LinkedIn',               'handle' => 'Julian Cheung Jun Yan',  'url' => 'https://sg.linkedin.com/in/juliancheungjunyan'],
-    ['icon' => '📷', 'label' => 'Instagram · Accurova',   'handle' => '@accurova',              'url' => 'https://www.instagram.com/accurova/'],
-    ['icon' => '💙', 'label' => 'Instagram · Personal',   'handle' => '@cyan39miku',            'url' => 'https://www.instagram.com/cyan39miku'],
-    ['icon' => '✈️', 'label' => 'Telegram Community',     'handle' => 't.me/accurova',          'url' => 'https://t.me/accurova'],
+    ['icon' => 'camera',    'label' => 'Accurova',         'hint' => 'accurova.com',          'href' => 'https://www.accurova.com'],
+    ['icon' => 'code',      'label' => 'TheBooleanJulian', 'hint' => 'thebooleanjulian.dev',  'href' => 'https://thebooleanjulian.dev'],
+    ['icon' => 'briefcase', 'label' => 'LinkedIn',         'hint' => 'juliancheungjunyan',    'href' => 'https://sg.linkedin.com/in/juliancheungjunyan'],
+    ['icon' => 'net',       'label' => 'BNI Profile',      'hint' => 'Crescendo chapter',     'href' => $bni_url],
+    ['icon' => 'insta',     'label' => 'Instagram',        'hint' => '@accurova',             'href' => 'https://www.instagram.com/accurova/'],
+    ['icon' => 'insta',     'label' => 'Personal',         'hint' => '@cyan39miku',           'href' => 'https://www.instagram.com/cyan39miku'],
+    ['icon' => 'send',      'label' => 'Telegram',         'hint' => 't.me/accurova',         'href' => 'https://t.me/accurova'],
+    ['icon' => 'pen',       'label' => 'Medium',           'hint' => 'accurova.medium.com',   'href' => 'https://accurova.medium.com'],
 ];
 
-// ── FOOTER ───────────────────────────────────────────────────
-$footer_name  = 'Julian Cheung Jun Yan';
-$footer_copy  = '© 2026 · Built with precision & care';
+// ── FOOTER ──────────────────────────────────────────────────
+$footer_copy  = '© 2026 · The Systems-Oriented Creator';
 $footer_links = [
-    ['label' => 'Accurova',  'url' => 'https://www.accurova.com'],
-    ['label' => 'LinkedIn',  'url' => 'https://sg.linkedin.com/in/juliancheungjunyan'],
-    ['label' => 'Medium',    'url' => 'https://accurova.medium.com'],
+    ['label' => 'Accurova',         'href' => 'https://www.accurova.com'],
+    ['label' => 'TheBooleanJulian', 'href' => 'https://thebooleanjulian.dev'],
+    ['label' => 'LinkedIn',         'href' => 'https://sg.linkedin.com/in/juliancheungjunyan'],
 ];
 
-// ============================================================
-//  END OF CONTENT — do not edit below this line
-// ============================================================
-?><!DOCTYPE html>
+/* ============================================================
+ *  END OF CONTENT — markup below.
+ * ============================================================ */
+
+/** Inline SVG icon from the sprite. */
+function jc_icon($id, $class = 'i') {
+    return '<svg class="' . esc_attr($class) . '"><use href="#i-' . esc_attr($id) . '"/></svg>';
+}
+/** Escaped text with \n turned into <br>. */
+function jc_lines($text) {
+    return implode('<br>', array_map('esc_html', explode("\n", $text)));
+}
+/** target/rel attributes for links that leave the page. */
+function jc_ext($href) {
+    return preg_match('#^https?://#', $href) ? ' target="_blank" rel="noopener"' : '';
+}
+$logo_url = get_theme_file_uri('assets/juliancheung-logo.png');
+$hero_img = get_theme_file_uri('assets/hero-julian.png');
+?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-<meta charset="UTF-8">
+<meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?php echo esc_html($hero_first . ' ' . $hero_last); ?> — Photographer · Developer · Educator</title>
+<title><?php echo esc_html($hero_name); ?> — Photographer · Developer · Educator</title>
+<script>
+// Theme: follow prefers-color-scheme first, then remember the visitor's choice.
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;})();
+</script>
 <?php wp_head(); ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <?php // landing-style.css must sit in the active theme's root directory ?>
-<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'landing-style.css' ) ); ?>">
+<link rel="stylesheet" href="<?php echo esc_url(get_theme_file_uri('landing-style.css')); ?>">
 </head>
 <body>
 
-<!-- NAV -->
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2.5 2 9.5 2 12 0v-5M22 9v5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><circle cx="12" cy="12" r="2.2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.9l-.9 3.6a2.4 2.4 0 0 1-4.1 1L14 15h-4l-2.4 2.5a2.4 2.4 0 0 1-4.1-1l-.9-3.6A4 4 0 0 1 6.5 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><circle cx="19" cy="18.5" r="2.5"/><path d="M7.3 11l9.4-4.3M7.3 13l9.4 4.3"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9L5 19.6l.2-4.5a3 3 0 0 1 .9-2z"/><path d="M12 6l6 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+  <symbol id="i-moonc" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c2-6 7-9 14-9 0 7-3 12-9 14z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><rect x="10" y="14" width="4" height="7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 4l-5 4-5-2-5 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+</svg>
+
+<!-- ═══════════ NAV ═══════════ -->
 <nav>
-  <div class="nav-wordmark"><?php echo esc_html($hero_first . ' ' . $hero_last); ?><span>.</span></div>
-  <div class="nav-links">
-    <a href="#ventures">Ventures</a>
-    <a href="#accurova">Photography</a>
-    <a href="#tech">Tech</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#contact" class="nav-cta">Let's Talk</a>
+  <a href="#hero" aria-label="Home"><img src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr($hero_wordmark); ?>" class="nwm-logo"></a>
+  <div class="nlinks">
+    <a href="#ecosystem" class="nl">Ecosystem</a>
+    <a href="#method" class="nl">Method</a>
+    <a href="#projects" class="nl">Projects</a>
+    <a href="#ventures" class="nl">Ventures</a>
+    <a href="#journey" class="nl">Journey</a>
+    <a href="<?php echo esc_url($bni_url); ?>" class="nl">BNI Profile</a>
+  </div>
+  <div class="nright">
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme">
+      <?php echo jc_icon('sun', 'i sun') . jc_icon('moonc', 'i moon'); ?>
+    </button>
+    <a href="#contact" class="btn btn--primary btn--sm">Message Me</a>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- ═══════════ HERO ═══════════ -->
 <section id="hero">
-  <div class="hero-bg-left"></div><div class="hero-bg-right"></div><div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow"><?php echo esc_html($hero_eyebrow); ?></div>
-    <h1 class="hero-name">
-      <span class="first"><?php echo esc_html($hero_first); ?></span><br>
-      <span class="last"><?php echo esc_html($hero_last); ?></span>
-    </h1>
-    <div class="hero-teal-line"></div>
-    <div class="hero-roles">
-      <span class="static">I am a</span>
-      <span id="role-text"><?php echo esc_html($hero_roles[0]); ?></span>
-      <span class="cursor"></span>
+  <div class="hgrid"></div>
+  <div class="hname" aria-hidden="true"><?php echo esc_html($hero_wordmark); ?></div>
+  <div class="hc">
+    <div class="hey"><?php echo esc_html($hero_eyebrow); ?></div>
+    <div class="horbit">
+      <div class="orbit-ellipse"></div>
+      <div class="horbit-photo"><img src="<?php echo esc_url($hero_img); ?>" alt="<?php echo esc_attr($hero_name); ?>" loading="eager" onerror="this.remove()"></div>
+      <?php $n = max(1, count($planets)); foreach ($planets as $i => $p):
+        $delay = $i === 0 ? '0s' : '-' . round($orbit_seconds * $i / $n, 3) . 's';
+        $cls = 'horbit-sat' . (!empty($p['magenta']) ? ' mag' : '');
+        $ext = !empty($p['external']) ? ' target="_blank" rel="noopener"' : '';
+        $flt = !empty($p['filter']) ? ' data-filter="' . esc_attr($p['filter']) . '"' : ''; ?>
+      <a class="<?php echo esc_attr($cls); ?>" style="--d:<?php echo esc_attr($delay); ?>;animation-duration:<?php echo (int) $orbit_seconds; ?>s" href="<?php echo esc_url($p['href']); ?>"<?php echo $ext . $flt; ?>>
+        <span class="orb"><?php echo jc_icon($p['icon']); ?></span>
+        <span><span class="hs-label"><?php echo esc_html($p['label']); ?></span><span class="hs-go"><?php echo esc_html($p['go']); ?></span></span>
+      </a>
+      <?php endforeach; ?>
     </div>
-    <p class="hero-tagline"><?php echo esc_html($hero_tagline); ?></p>
-    <div class="hero-btns">
-      <a href="<?php echo esc_url($hero_cta_primary['href']); ?>" class="btn-primary"><?php echo esc_html($hero_cta_primary['label']); ?></a>
-      <a href="<?php echo esc_url($hero_cta_secondary['href']); ?>" class="btn-secondary"><?php echo esc_html($hero_cta_secondary['label']); ?></a>
+    <div class="hhint">Hover a planet · click to jump in</div>
+    <div class="hline signal"></div>
+    <h1 class="htitle"><?php echo esc_html($hero_title); ?></h1>
+    <div class="hroles"><span><?php echo esc_html($hero_name); ?> ·</span> <span id="role-text"><?php echo esc_html($hero_roles[0]); ?></span></div>
+    <div class="hbtns">
+      <a href="<?php echo esc_url($hero_cta_primary['href']); ?>" class="btn btn--primary"><?php echo esc_html($hero_cta_primary['label']); ?></a>
+      <a href="<?php echo esc_url($hero_cta_secondary['href']); ?>" class="btn"><?php echo esc_html($hero_cta_secondary['label']); ?></a>
     </div>
   </div>
-  <div class="hero-scroll-hint"><div class="scroll-dot"></div><span>scroll</span></div>
 </section>
 
-<!-- CRED STRIP -->
-<div id="cred-strip">
-  <div class="marquee-track">
-    <?php
-    // Render twice for seamless loop
-    for ($pass = 0; $pass < 2; $pass++):
-      foreach ($cred_items as $c): ?>
-        <div class="cred-item"><span class="num"><?php echo esc_html($c['num']); ?></span> <?php echo esc_html($c['label']); ?></div>
+<!-- ═══════════ CRED STRIP ═══════════ -->
+<div id="cred" aria-label="Highlights">
+  <div class="mtrack">
+    <?php for ($loop = 0; $loop < 2; $loop++): foreach ($cred_items as $c): ?>
+    <div class="ci"<?php echo $loop ? ' aria-hidden="true"' : ''; ?>><span class="n"><?php echo esc_html($c['num']); ?></span> <?php echo esc_html($c['label']); ?></div>
     <?php endforeach; endfor; ?>
   </div>
 </div>
 
-<!-- VENTURES -->
-<div id="ventures" class="section fade-in">
-  <div class="ventures-header">
-    <div class="section-label">What I Build</div>
-    <h2 class="section-title">Three Ventures.<br>One Vision.</h2>
-    <p class="section-sub" style="margin:0 auto;text-align:center;">Each rooted in a different discipline — all unified by a commitment to craft, precision, and real value delivered.</p>
-  </div>
-  <div class="ventures-grid">
-    <?php foreach ($ventures as $v): ?>
-    <div class="venture-card <?php echo esc_attr($v['type']); ?> fade-in">
-      <div class="venture-icon"><?php echo $v['icon']; ?></div>
-      <div class="venture-name"><?php echo esc_html($v['name']); ?></div>
-      <div class="venture-badge"><?php echo esc_html($v['badge']); ?></div>
-      <p class="venture-desc"><?php echo esc_html($v['desc']); ?></p>
-      <div class="venture-pills">
-        <?php foreach ($v['pills'] as $p): ?><span class="pill"><?php echo esc_html($p); ?></span><?php endforeach; ?>
-      </div>
+<!-- ═══════════ TWO HALVES ═══════════ -->
+<section id="halves">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">Who I Am</div>
+      <h2 class="stit"><?php echo esc_html($halves_title); ?></h2>
+      <p class="ssub"><?php echo esc_html($halves_sub); ?></p>
     </div>
-    <?php endforeach; ?>
-  </div>
-</div>
-
-<div class="section-divider"></div>
-
-<!-- ACCUROVA -->
-<section id="accurova" class="section-full" style="background:var(--bg-deep)">
-  <div class="section-inner" style="padding-top:100px;padding-bottom:100px">
-    <div class="accurova-layout">
-      <div class="fade-in">
-        <div class="section-label">Accurova · Photography</div>
-        <h2 class="section-title">Where Accuracy<br>Meets Innovation</h2>
-        <p style="font-size:16px;color:var(--text-2);line-height:1.75;margin-bottom:24px;max-width:460px">Eight years of honing a craft that goes beyond pressing a shutter — investing in the best gear, building custom AI-enhanced workflows, and showing up 100% for every single client.</p>
-        <div class="award-badge"><?php echo esc_html($accurova_award); ?></div>
-        <div style="margin-top:16px;font-size:13px;color:var(--text-2)">As featured in:</div>
-        <div class="media-strip">
-          <?php foreach ($accurova_media as $m): ?><span class="media-tag"><?php echo esc_html($m); ?></span><?php endforeach; ?>
-        </div>
-        <div class="accurova-stats">
-          <?php foreach ($accurova_stats as $s): ?>
-          <div class="stat-card"><div class="stat-num"><?php echo esc_html($s['num']); ?></div><div class="stat-label"><?php echo esc_html($s['label']); ?></div></div>
-          <?php endforeach; ?>
+    <div class="halves">
+      <?php foreach (['artist', 'fuse', 'engineer'] as $slot):
+        if ($slot === 'fuse'): ?>
+      <div class="fuse fi">
+        <div class="fuse-ring"><span><?php echo jc_lines($halves_fuse['label']); ?></span></div>
+        <small><?php echo esc_html($halves_fuse['note']); ?></small>
+      </div>
+      <?php else: $h = $halves[$slot]; ?>
+      <div class="half fi">
+        <h3><?php echo jc_icon($h['icon']) . esc_html($h['title']); ?></h3>
+        <p><?php echo esc_html($h['desc']); ?></p>
+        <div class="chips">
+          <?php foreach ($h['chips'] as $chip): ?><span class="chip"><?php echo jc_icon($chip[0]) . esc_html($chip[1]); ?></span><?php endforeach; ?>
         </div>
       </div>
-      <div class="fade-in">
-        <div class="photo-grid">
-          <div class="photo-cell" data-label="Corporate"></div>
-          <div class="photo-cell" data-label="Night"></div>
-          <div class="photo-cell" data-label="Cosplay"></div>
-          <div class="photo-cell" data-label="Portrait"></div>
-          <div class="photo-cell" data-label="Events"></div>
-          <div class="photo-cell" data-label="Astrophotography"></div>
-        </div>
-        <div style="margin-top:32px">
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px">Specialisations</div>
-          <?php foreach ($accurova_services as $i => $svc): ?>
-          <div class="service-item">
-            <div class="service-num">0<?php echo $i+1; ?></div>
-            <div><div class="service-title"><?php echo esc_html($svc['title']); ?></div><div class="service-desc"><?php echo esc_html($svc['desc']); ?></div></div>
-          </div>
-          <?php endforeach; ?>
-        </div>
-        <div style="margin-top:28px">
-          <a href="<?php echo esc_url($accurova_website); ?>" class="btn-primary" target="_blank">Visit Accurova →</a>
-        </div>
-      </div>
+      <?php endif; endforeach; ?>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- TECH -->
-<section id="tech" class="section-full" style="background:var(--bg-void)">
-  <div class="section-inner" style="padding-top:100px;padding-bottom:100px">
-    <div class="tech-layout">
-      <div class="fade-in">
-        <div class="section-label">TheBooleanJulian · Software</div>
-        <h2 class="section-title">Building Things<br>That Actually Work</h2>
-        <p style="font-size:16px;color:var(--text-2);line-height:1.75;margin-bottom:36px;max-width:460px">A Python-first developer identity forged through shipping real projects: Telegram bot ecosystems, AI-powered pipelines, CI/CD workflows, and an astrophotography processing engine.</p>
-        <div class="terminal-window">
-          <div class="terminal-bar"><div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div><span class="t-title">julian@thebooleanjulian ~ % python</span></div>
-          <div class="terminal-body">
-            <div><span class="t-prompt">&gt;&gt;&gt; </span><span class="t-keyword">import</span> <span class="t-fn">julian</span></div>
-            <div><span class="t-prompt">&gt;&gt;&gt; </span><span class="t-fn">julian</span>.ventures</div>
-            <div><span class="t-string">['Accurova', 'TheBooleanJulian', 'Educare4u']</span></div>
-            <div><span class="t-prompt">&gt;&gt;&gt; </span><span class="t-fn">julian</span>.deploy_pattern</div>
-            <div><span class="t-string">'feature → dev → main → Zeabur autodeploy'</span></div>
-            <div><span class="t-prompt">&gt;&gt;&gt; </span><span class="t-fn">julian</span>.current_project</div>
-            <div><span class="t-string">'FishLens — Computer Vision for Beginners'</span></div>
-            <div><span class="t-comment"># push to ship.</span></div>
-          </div>
-        </div>
-        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">
-          <?php foreach ($tech_stack as $t): ?><span class="stack-pill"><?php echo esc_html($t); ?></span><?php endforeach; ?>
-        </div>
+<!-- ═══════════ ECOSYSTEM ═══════════ -->
+<section id="ecosystem" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Ecosystem</div>
+      <h2 class="stit"><?php echo esc_html($eco_title); ?></h2>
+      <p class="ssub"><?php echo esc_html($eco_sub); ?></p>
+    </div>
+    <div class="eco fi">
+      <div class="eco-ring"><span class="eco-ring-label"><?php echo esc_html($eco_ring); ?></span></div>
+      <svg class="lines" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 6">
+          <line x1="450" y1="260" x2="140" y2="90"/><line x1="450" y1="260" x2="760" y2="90"/>
+          <line x1="450" y1="260" x2="140" y2="400"/><line x1="450" y1="260" x2="760" y2="400"/>
+        </g>
+      </svg>
+      <div class="hub"><img src="<?php echo esc_url($logo_url); ?>" alt=""><span><?php echo jc_lines($eco_hub); ?></span></div>
+      <?php foreach (array_slice($eco_nodes, 0, 4) as $i => $node): ?>
+      <div class="node n<?php echo $i + 1; ?>">
+        <div class="node-h"><span class="ic"><?php echo jc_icon($node['icon']); ?></span><?php echo esc_html($node['title']); ?></div>
+        <div class="chips"><?php foreach ($node['tags'] as $t): ?><span class="tag"><?php echo esc_html($t); ?></span><?php endforeach; ?></div>
       </div>
-      <div class="fade-in">
-        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:20px">Shipped Projects</div>
-        <div class="projects-list">
-          <?php foreach ($projects as $proj): ?>
-          <div class="project-card">
-            <div class="project-header">
-              <div class="project-name"><?php echo $proj['icon']; ?> <?php echo esc_html($proj['name']); ?></div>
-              <?php if (!empty($proj['status'])): ?>
-                <div class="project-status"><?php echo esc_html($proj['status']); ?></div>
-              <?php else: ?>
-                <div class="project-tag"><?php echo esc_html($proj['tag']); ?></div>
-              <?php endif; ?>
-            </div>
-            <div class="project-desc"><?php echo esc_html($proj['desc']); ?></div>
-            <div class="tech-stack-pills">
-              <?php foreach ($proj['stack'] as $s): ?><span class="stack-pill"><?php echo esc_html($s); ?></span><?php endforeach; ?>
-            </div>
-          </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<!-- ═══════════ METHOD ═══════════ -->
+<section id="method">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">How I Solve Problems</div>
+      <h2 class="stit"><?php echo esc_html($method_title); ?></h2>
+      <p class="ssub"><?php echo esc_html($method_sub); ?></p>
+    </div>
+    <div class="pipe">
+      <?php foreach ($method_steps as $i => $s): ?>
+      <div class="step fi"><div class="step-ic"><?php echo jc_icon($s['icon']); ?></div><div><div class="step-n"><?php echo sprintf('%02d', $i + 1); ?></div><div class="step-t"><?php echo esc_html($s['title']); ?></div><div class="step-d"><?php echo esc_html($s['desc']); ?></div></div></div>
+      <?php endforeach; ?>
+    </div>
+    <div class="case fi">
+      <div><small>Case file</small><?php echo esc_html($method_case['title']); ?></div>
+      <?php foreach ($method_case['cells'] as $cell): ?><div><?php echo esc_html($cell); ?></div><?php endforeach; ?>
+    </div>
+  </div>
+</section>
 
-<!-- COMMUNITY -->
-<section id="extra" class="section-full" style="background:var(--bg-surface)">
-  <div class="section-inner" style="padding-top:100px;padding-bottom:100px">
-    <div class="section-label">Beyond the Work</div>
-    <h2 class="section-title">Community & Craft</h2>
-    <p class="section-sub">Giving back through education, connecting through business networking, and staying grounded in things that matter.</p>
-    <div class="extra-grid">
-      <?php foreach ($community_cards as $card): ?>
-      <div class="extra-card fade-in">
-        <div class="extra-icon"><?php echo $card['icon']; ?></div>
-        <div class="extra-title"><?php echo esc_html($card['title']); ?></div>
-        <div class="extra-desc"><?php echo esc_html($card['desc']); ?></div>
-        <?php if (!empty($card['badge'])): ?>
-          <div class="bni-badge"><?php echo esc_html($card['badge']); ?></div>
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Portfolio</div>
+      <h2 class="stit"><?php echo esc_html($projects_title); ?></h2>
+      <p class="ssub"><?php echo esc_html($projects_sub); ?></p>
+    </div>
+    <div class="filters fi" role="group" aria-label="Filter projects">
+      <?php foreach ($project_filters as $key => $label): ?>
+      <button class="fbtn" type="button" data-f="<?php echo esc_attr($key); ?>" aria-pressed="<?php echo $key === 'all' ? 'true' : 'false'; ?>"><?php echo esc_html($label); ?></button>
+      <?php endforeach; ?>
+    </div>
+    <div class="pgrid fi">
+      <?php foreach ($projects as $pr):
+        $tag = !empty($pr['href']) ? 'a' : 'div';
+        $attrs = !empty($pr['href']) ? ' href="' . esc_url($pr['href']) . '" target="_blank" rel="noopener"' : ''; ?>
+      <<?php echo $tag; ?> class="proj" data-cat="<?php echo esc_attr($pr['cats']); ?>"<?php echo $attrs; ?>>
+        <?php if (!empty($pr['href'])) echo jc_icon('arrow', 'i arr'); ?>
+        <div class="proj-ic"><?php echo jc_icon($pr['icon']); ?></div>
+        <div class="proj-n"><?php echo esc_html($pr['name']); ?></div><div class="proj-d"><?php echo esc_html($pr['desc']); ?></div>
+        <div class="proj-f"><?php if (!empty($pr['live'])): ?><span class="tag live">Live</span><?php endif; ?><span class="tag"><?php echo esc_html($pr['tag']); ?></span></div>
+      </<?php echo $tag; ?>>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ VENTURES ═══════════ -->
+<section id="ventures">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">Three Ventures</div>
+      <h2 class="stit"><?php echo esc_html($ventures_title); ?></h2>
+    </div>
+    <div class="vgrid">
+      <?php foreach ($ventures as $v): ?>
+      <div class="vc fi" id="<?php echo esc_attr($v['id']); ?>">
+        <div class="vc-h"><div class="vc-ic"><?php echo jc_icon($v['icon']); ?></div><div><div class="vc-n"><?php echo esc_html($v['name']); ?></div><div class="vc-k"><?php echo esc_html($v['kicker']); ?></div></div></div>
+        <div class="stats">
+          <?php foreach ($v['stats'] as $st): ?><div class="stat"><b><?php echo esc_html($st[0]); ?></b><span><?php echo esc_html($st[1]); ?></span></div><?php endforeach; ?>
+        </div>
+        <?php if (!empty($v['media'])): ?>
+        <div class="media"><?php foreach ($v['media'] as $m): ?><span class="tag"><?php echo ($m[0] ? jc_icon($m[0]) : '') . esc_html($m[1]); ?></span><?php endforeach; ?></div>
         <?php endif; ?>
-        <div class="extra-items">
-          <?php foreach ($card['items'] as $item): ?><div class="extra-item"><?php echo esc_html($item); ?></div><?php endforeach; ?>
-        </div>
+        <div class="chips"><?php foreach ($v['chips'] as $c): ?><span class="chip"><?php echo esc_html($c); ?></span><?php endforeach; ?></div>
+        <a href="<?php echo esc_url($v['cta']['href']); ?>" class="btn"<?php echo !empty($v['cta']['external']) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html($v['cta']['label']) . ' ' . jc_icon('arrow'); ?></a>
       </div>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="section fade-in">
-    <div class="testimonials-header">
-      <div class="section-label">What Clients Say</div>
-      <h2 class="section-title">Trusted By Many</h2>
+<!-- ═══════════ JOURNEY ═══════════ -->
+<section id="journey" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Journey</div>
+      <h2 class="stit"><?php echo esc_html($journey_title); ?></h2>
     </div>
-    <div class="testi-grid">
+    <div class="tl fi">
+      <?php foreach ($journey as $j): ?>
+      <div class="tn"><div class="tn-dot"><?php echo jc_icon($j['icon']); ?></div><div class="tn-y"><?php echo esc_html($j['year']); ?></div><div class="tn-t"><?php echo esc_html($j['text']); ?></div></div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ROAD AHEAD ═══════════ -->
+<section id="ahead">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Road Ahead</div>
+      <h2 class="stit"><?php echo esc_html($road_title); ?></h2>
+      <p class="ssub"><?php echo esc_html($road_sub); ?></p>
+    </div>
+    <div class="road">
+      <?php $rn = max(1, count($road)); foreach ($road as $i => $r): ?>
+      <div class="stage fi" style="--p:<?php echo (int) round(100 * ($i + 1) / $rn); ?>"><div class="stage-n">STAGE <?php echo sprintf('%02d', $i + 1); ?></div><div class="stage-ic"><?php echo jc_icon($r['icon']); ?></div><div class="stage-t"><?php echo esc_html($r['title']); ?></div><ul><?php foreach ($r['items'] as $it): ?><li><?php echo esc_html($it); ?></li><?php endforeach; ?></ul></div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">What Clients Say</div>
+      <h2 class="stit">Trusted by Many</h2>
+    </div>
+    <div class="tgrid">
       <?php foreach ($testimonials as $t): ?>
-      <div class="testi-card">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-quote"><?php echo esc_html($t['quote']); ?></div>
-        <div class="testi-person"><?php echo esc_html($t['person']); ?></div>
-        <div class="testi-role"><?php echo esc_html($t['role']); ?></div>
-      </div>
+      <div class="tc fi"><div class="tst" aria-label="5 stars">★★★★★</div><div class="tq">“<?php echo esc_html($t['quote']); ?>”</div><div class="tfoot"><div class="tav"><?php echo esc_html($t['initials']); ?></div><div><div class="tp2"><?php echo esc_html($t['name']); ?></div><div class="tr"><?php echo esc_html($t['role']); ?></div></div></div></div>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- CONTACT -->
-<section id="contact" style="background:var(--bg-deep);border-top:1px solid var(--border)">
-  <div class="contact-inner">
-    <div class="fade-in">
-      <div class="section-label">Let's Work Together</div>
-      <h2 class="contact-title">Have a shoot,<br>project, or idea?</h2>
-      <p class="contact-sub">Whether you need a photographer for your next event, a developer for your next tool, or a tutor for your child — let's talk.</p>
-      <div style="margin-top:36px">
-        <a href="<?php echo esc_url($accurova_contact); ?>" class="btn-primary" target="_blank">Book a Shoot with Accurova →</a>
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="sec center">
+    <div class="fi">
+      <div class="slbl">Say Hello</div>
+      <h2 class="stit"><?php echo jc_lines($contact_title); ?></h2>
+      <p class="ssub"><?php echo esc_html($contact_sub); ?></p>
+      <div class="hbtns">
+        <a href="<?php echo esc_url($contact_cta_primary['href']); ?>" class="btn btn--primary"<?php echo jc_ext($contact_cta_primary['href']); ?>><?php echo esc_html($contact_cta_primary['label']); ?></a>
+        <a href="<?php echo esc_url($contact_cta_secondary['href']); ?>" class="btn"<?php echo jc_ext($contact_cta_secondary['href']); ?>><?php echo esc_html($contact_cta_secondary['label']); ?></a>
       </div>
     </div>
-    <div class="contact-links fade-in">
-      <?php foreach ($contact_links as $cl): ?>
-      <a href="<?php echo esc_url($cl['url']); ?>" class="contact-link-card" target="_blank">
-        <div class="clc-left">
-          <div class="clc-icon"><?php echo $cl['icon']; ?></div>
-          <div><div class="clc-label"><?php echo esc_html($cl['label']); ?></div><div class="clc-handle"><?php echo esc_html($cl['handle']); ?></div></div>
-        </div>
-        <div class="clc-arrow">→</div>
-      </a>
+    <div class="cgrid fi">
+      <?php foreach ($contact_links as $l): ?>
+      <a class="cl" href="<?php echo esc_url($l['href']); ?>"<?php echo jc_ext($l['href']); ?>><?php echo jc_icon($l['icon']); ?><b><?php echo esc_html($l['label']); ?></b><small><?php echo esc_html($l['hint']); ?></small></a>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-name"><?php echo esc_html($footer_name); ?></div>
-  <div class="footer-copy"><?php echo esc_html($footer_copy); ?></div>
-  <div class="footer-links">
-    <?php foreach ($footer_links as $fl): ?><a href="<?php echo esc_url($fl['url']); ?>" target="_blank"><?php echo esc_html($fl['label']); ?></a><?php endforeach; ?>
+  <div class="f-name"><?php echo esc_html($hero_name); ?></div>
+  <div class="f-copy"><?php echo esc_html($footer_copy); ?></div>
+  <div class="f-links">
+    <?php foreach ($footer_links as $l): ?><a href="<?php echo esc_url($l['href']); ?>"<?php echo jc_ext($l['href']); ?>><?php echo esc_html($l['label']); ?></a><?php endforeach; ?>
   </div>
 </footer>
 
-<?php wp_footer(); ?>
 <script>
-const roles = <?php echo json_encode($hero_roles); ?>;
-let i = 0;
-const el = document.getElementById('role-text');
-function cycle() {
-  el.style.opacity = '0';
-  setTimeout(() => { i = (i+1) % roles.length; el.textContent = roles[i]; el.style.opacity = '1'; }, 350);
-}
-setInterval(cycle, 2600);
+const roles = <?php echo wp_json_encode(array_values($hero_roles)); ?>;
+</script>
+<script>
+// Theme toggle (dark default; remembers the visitor's choice)
+const root = document.documentElement;
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const next = current === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
 
-const obs = new IntersectionObserver((entries) => {
+// Role cycler
+const roleEl = document.getElementById('role-text');
+let ri = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    roleEl.style.opacity = '0';
+    setTimeout(() => { ri = (ri + 1) % roles.length; roleEl.textContent = roles[ri]; roleEl.style.opacity = '1'; }, 250);
+  }, 2600);
+}
+
+// Project filter
+const fbtns = document.querySelectorAll('.fbtn');
+const projs = document.querySelectorAll('.proj');
+function applyFilter(f) {
+  fbtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+  projs.forEach(p => { p.hidden = f !== 'all' && !p.dataset.cat.split(' ').includes(f); });
+}
+fbtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.f)));
+// Hero planets that point at the portfolio pre-select a filter
+document.querySelectorAll('.horbit-sat[data-filter]').forEach(a => a.addEventListener('click', () => applyFilter(a.dataset.filter)));
+
+// Scroll fade-in
+const obs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const sibs = Array.from(entry.target.parentElement.querySelectorAll('.fade-in'));
-      const idx = sibs.indexOf(entry.target);
-      setTimeout(() => entry.target.classList.add('visible'), idx * 80);
-      obs.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) return;
+    const sibs = Array.from(entry.target.parentElement.querySelectorAll(':scope > .fi'));
+    setTimeout(() => entry.target.classList.add('vis'), Math.max(0, sibs.indexOf(entry.target)) * 80);
+    obs.unobserve(entry.target);
   });
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
 </script>
+<?php wp_footer(); ?>
 </body>
 </html>
