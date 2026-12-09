@@ -72,6 +72,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 /* ── Nav ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .nwm-logo{height:36px;width:auto;display:block}
+/* Transparent logo: white lettering in dark mode, ink lettering in light mode */
+.logo-light{display:none}
+:root[data-theme="light"] .logo-dark{display:none}
+:root[data-theme="light"] .logo-light{display:block}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .logo-dark{display:none}:root:not([data-theme="dark"]) .logo-light{display:block}}
 .nlinks{display:flex;align-items:center;gap:4px}
 .nlinks a.nl{padding:8px 12px;border-radius:var(--radius-md);font:600 12px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);transition:color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
 .nlinks a.nl:hover{color:var(--cyan-ink);background:var(--cyan-tint)}
@@ -362,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;align-ite
 
 <!-- ═══════════ NAV ═══════════ -->
 <nav>
-  <a href="#hero" aria-label="Home"><img src="assets/juliancheung-logo.png" alt="Julian Cheung" class="nwm-logo"></a>
+  <a href="#hero" aria-label="Home"><img src="assets/juliancheung-logo-dark.png" alt="Julian Cheung" class="nwm-logo logo-dark"><img src="assets/juliancheung-logo-light.png" alt="Julian Cheung" class="nwm-logo logo-light"></a>
   <div class="nlinks">
     <a href="#ecosystem" class="nl">Ecosystem</a>
     <a href="#method" class="nl">Method</a>
@@ -506,7 +511,7 @@ footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;align-ite
           <line x1="450" y1="260" x2="140" y2="400"/><line x1="450" y1="260" x2="760" y2="400"/>
         </g>
       </svg>
-      <div class="hub"><img src="assets/juliancheung-logo.png" alt=""><span>Creative<br>direction</span></div>
+      <div class="hub"><img class="logo-dark" src="assets/juliancheung-logo-dark.png" alt=""><img class="logo-light" src="assets/juliancheung-logo-light.png" alt=""><span>Creative<br>direction</span></div>
       <div class="node n1">
         <div class="node-h"><span class="ic"><svg class="i"><use href="#i-camera"/></svg></span>Creative economy</div>
         <div class="chips"><span class="tag">Accurova</span><span class="tag">Photobooth</span><span class="tag">Graphene</span></div>

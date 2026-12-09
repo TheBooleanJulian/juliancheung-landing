@@ -9,7 +9,8 @@
  *  Theme files this template expects (in the active theme's root):
  *    landing-style.css
  *    assets/hero-julian.png
- *    assets/juliancheung-logo.png
+ *    assets/juliancheung-logo-dark.png
+ *    assets/juliancheung-logo-light.png
  *
  *  Icons: any 'icon' value is an id from the SVG sprite further down
  *  (camera, code, cap, chip, pad, net, brush, gear, star, moonc, music,
@@ -217,7 +218,8 @@ function jc_lines($text) {
 function jc_ext($href) {
     return preg_match('#^https?://#', $href) ? ' target="_blank" rel="noopener"' : '';
 }
-$logo_url = get_theme_file_uri('assets/juliancheung-logo.png');
+$logo_dark  = get_theme_file_uri('assets/juliancheung-logo-dark.png');
+$logo_light = get_theme_file_uri('assets/juliancheung-logo-light.png');
 $hero_img = get_theme_file_uri('assets/hero-julian.png');
 ?>
 <!DOCTYPE html>
@@ -282,7 +284,7 @@ $hero_img = get_theme_file_uri('assets/hero-julian.png');
 
 <!-- ═══════════ NAV ═══════════ -->
 <nav>
-  <a href="#hero" aria-label="Home"><img src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr($hero_wordmark); ?>" class="nwm-logo"></a>
+  <a href="#hero" aria-label="Home"><img src="<?php echo esc_url($logo_dark); ?>" alt="<?php echo esc_attr($hero_wordmark); ?>" class="nwm-logo logo-dark"><img src="<?php echo esc_url($logo_light); ?>" alt="<?php echo esc_attr($hero_wordmark); ?>" class="nwm-logo logo-light"></a>
   <div class="nlinks">
     <a href="#ecosystem" class="nl">Ecosystem</a>
     <a href="#method" class="nl">Method</a>
@@ -383,7 +385,7 @@ $hero_img = get_theme_file_uri('assets/hero-julian.png');
           <line x1="450" y1="260" x2="140" y2="400"/><line x1="450" y1="260" x2="760" y2="400"/>
         </g>
       </svg>
-      <div class="hub"><img src="<?php echo esc_url($logo_url); ?>" alt=""><span><?php echo jc_lines($eco_hub); ?></span></div>
+      <div class="hub"><img class="logo-dark" src="<?php echo esc_url($logo_dark); ?>" alt=""><img class="logo-light" src="<?php echo esc_url($logo_light); ?>" alt=""><span><?php echo jc_lines($eco_hub); ?></span></div>
       <?php foreach (array_slice($eco_nodes, 0, 4) as $i => $node): ?>
       <div class="node n<?php echo $i + 1; ?>">
         <div class="node-h"><span class="ic"><?php echo jc_icon($node['icon']); ?></span><?php echo esc_html($node['title']); ?></div>
