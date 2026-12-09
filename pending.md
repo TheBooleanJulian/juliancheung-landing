@@ -16,8 +16,7 @@ Most of the items below are edits to [bni-content.js](bni-content.js) only.
 
 ### Claims to verify (all from the content pack's editorial notes)
 - [ ] 5+ years in business, 900+ shoots, 60+ Google reviews at 5.0 (`facts` in [bni-content.js](bni-content.js))
-- [ ] Official wording: SAFRA Creator of the Year 2024 (Top 10 of 200) and Singapore SME500 Award 2026. SAFRA is no longer in your BNI Connect accomplishments but still appears in the hero and on the discussion page: keep or remove?
-- [ ] Media wording: BNI Connect says *photographs of clients* were featured in The Straits Times, Lianhe Zaobao and NUS social media, but the hero and discussion page say "Featured in The Straits Times and Lianhe Zaobao" (`facts.media` in [bni-content.js](bni-content.js)), which reads as if you were featured
+- [ ] Official wording of the Singapore SME500 Award 2026
 - [ ] Educare4u: current role or career history only? (career timeline in [bni-bio.html](bni-bio.html))
 
 ### After merge to `main`

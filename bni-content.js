@@ -18,9 +18,9 @@ window.BNI = {
     shoots: '900+',                        // VERIFY: still current?
     reviews: '60+',                        // VERIFY: Google review count
     rating: '5.0',                         // VERIFY: Google rating
-    safra: 'SAFRA Creator of the Year 2024 — Top 10 of 200',   // VERIFY: official wording
+    safra: 'SAFRA Creator of the Year 2024 — Top 10 of 70 entries', // confirmed 2026-12-09
     sme500: 'Singapore SME500 Award 2026',                    // VERIFY: official wording
-    media: 'The Straits Times and Lianhe Zaobao',             // VERIFY: exact features
+    media: 'Client photographs featured in The Straits Times, Lianhe Zaobao and NUS social media', // matches BNI Connect
     showcase: 'The Asia Business Show 2024'
   },
 

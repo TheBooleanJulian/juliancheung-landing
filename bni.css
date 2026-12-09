@@ -442,3 +442,16 @@ blockquote{margin:0}
   .sheet tr.blank td{height:28pt}
   a{text-decoration:none}
 }
+
+/* BNI Connect sync additions */
+.story{margin-top:16px}
+.commercial summary{list-style:none;cursor:pointer;display:grid;gap:4px;padding-right:28px;position:relative}
+.commercial summary::-webkit-details-marker{display:none}
+.commercial summary::after{content:"+";position:absolute;right:0;top:0;font:500 20px var(--font-mono);color:var(--ink-3)}
+.commercial[open] summary::after{content:"\2212"}
+.commercial summary b{font:600 18px/1.3 var(--font-display)}
+.commercial summary span{font:500 12px var(--font-mono);color:var(--red);letter-spacing:.04em}
+.commercial[open] summary{margin-bottom:12px}
+.commercial p{color:var(--ink-2);font-size:15.5px}
+.commercial p:last-child{margin:0}
+.svc h3+p{color:var(--ink-2);margin-top:-6px}
