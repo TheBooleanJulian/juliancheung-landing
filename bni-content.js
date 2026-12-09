@@ -40,7 +40,7 @@ window.BNI = {
     linkedin: 'https://sg.linkedin.com/in/juliancheungjunyan',
     telegram: 'https://t.me/accurova',
     instagram: 'https://www.instagram.com/accurova/',
-    email: '',      // TODO: business email (mailto:...)
+    email: 'mailto:juliancheung@accurova.com',
     whatsapp: 'https://wa.me/6598566543' // Accurova business WhatsApp; links add a prefilled message saying where they were clicked
   },
 

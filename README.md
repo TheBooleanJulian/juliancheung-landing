@@ -87,6 +87,7 @@ juliancheung-landing/
 
 Versioned loosely as `major.minor` — major for structural/licensing changes, minor for content or feature additions.
 
+- **v2.7 — 2026-12-09** — Fixed sideways scrolling on narrow phones (360px and below) on the main page and the WordPress stylesheet; BNI pages now show the business email
 - **v2.6 — 2026-12-09** — BNI pages: "Make an introduction" now opens WhatsApp instead of Telegram, and every WhatsApp link prefills a message saying which page and button it came from
 - **v2.5 — 2026-12-09** — Main page and WordPress template now say *client photos* were featured in The Straits Times and Lianhe Zaobao, matching the BNI pages
 - **v2.4 — 2026-12-09** — BNI pages synced with Julian's BNI Connect profile: GAINS, burning desire, key to success, something no one knows, favourite BNI story, previous jobs, top product, top problem solved, ideal referral and trigger, ideal referral partners and the two weekly commercials. SAFRA corrected to Top 10 of 70 entries; media wording now says client photographs were featured
