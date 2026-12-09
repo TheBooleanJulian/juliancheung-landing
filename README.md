@@ -87,6 +87,7 @@ juliancheung-landing/
 
 Versioned loosely as `major.minor` — major for structural/licensing changes, minor for content or feature additions.
 
+- **v2.5 — 2026-12-09** — Main page and WordPress template now say *client photos* were featured in The Straits Times and Lianhe Zaobao, matching the BNI pages
 - **v2.4 — 2026-12-09** — BNI pages synced with Julian's BNI Connect profile: GAINS, burning desire, key to success, something no one knows, favourite BNI story, previous jobs, top product, top problem solved, ideal referral and trigger, ideal referral partners and the two weekly commercials. SAFRA corrected to Top 10 of 70 entries; media wording now says client photographs were featured
 - **v2.3 — 2026-12-09** — Rebuilt `/bni-bio` as the BNI Business Profile and added `/bni-121-discussion` (BNI 1-to-1 Business Discussion) from the two-page content pack. Shared `bni.css`/`bni.js`, changeable facts in `bni-content.js`, real Accurova photos with marked placeholders where photos are missing. The $150/hour rate was replaced with a from-S$400 2-hour starting point. `bni-bio-style.css` removed
 - **v2.2 — 2026-12-09** — Transparent logo variants: the nav and ecosystem hub swap between white-lettered (dark) and ink-lettered (light) versions, and the BNI page uses the light one, so the black square is gone
