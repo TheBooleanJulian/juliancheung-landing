@@ -298,6 +298,18 @@ footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;align-ite
   .tl{grid-template-columns:repeat(2,1fr)}
   footer{justify-content:center;text-align:center}
 }
+@media (max-width:420px){
+  /* Narrow phones (360px and below): let cards shrink instead of widening the page */
+  .vgrid,.tgrid{grid-template-columns:minmax(0,1fr)}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vc{padding:20px}
+  .stat{padding:12px}
+  .stat b{font-size:22px}
+  .cl{padding:18px 8px}
+  .cl b{font-size:12px;letter-spacing:.03em}
+  .cl small{font-size:10.5px}
+  .cl b,.cl small{overflow-wrap:anywhere}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   /* Freeze the planets where their delays place them, instead of stacking them in the centre */
