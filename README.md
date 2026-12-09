@@ -22,9 +22,10 @@ A polished personal landing page for Julian Cheung Jun Yan that brings together 
 ## Features
 
 - Modern single-page experience with a cinematic hero section and animated visual treatment
-- Hero centerpiece with a tilted, Saturn-ring-style orbit around a portrait photo, with icon+label satellites for each of Julian's focuses (photography, development, engineering, teaching, networking) that scale and layer in front of/behind the photo as they orbit
+- Hero centerpiece with a tilted, Saturn-ring-style orbit around a portrait photo. Each satellite is a glowing, clickable planet (photography, software, teaching, AI & automation, games, networking) that links to the matching site or section; hovering one pauses the orbit and makes the planet grow and pulse
+- Visual, low-text sections: artist/engineer split, ecosystem constellation, five-step method with a case file, filterable project portfolio, venture stat cards, journey timeline, Accurova roadmap, testimonials and contact tiles
+- Julian Unified UI design system (cyan/magenta tokens, Chakra Petch / IBM Plex Sans / JetBrains Mono) with dark default and a remembered light-mode toggle
 - Clear top navigation with button-style CTAs, including a dedicated BNI profile link
-- Sections for story, framework, ventures, community, and contact-driven conversion
 - BNI biography subpage for referral and networking context
 - Branded logo mark used consistently across the main nav, favicon, and BNI subpage header
 - WordPress-compatible PHP template for drop-in use as a page template
@@ -79,6 +80,7 @@ juliancheung-landing/
 
 Versioned loosely as `major.minor` — major for structural/licensing changes, minor for content or feature additions.
 
+- **v2.0 — 2026-12-09** — Rebuilt the page around Julian's personal profile: a more visual, less wordy layout (ecosystem, method, filterable portfolio, journey, roadmap), clickable glowing hero planets that pulse on hover, and a move to the Julian Unified UI design system with light mode. The PIXEL/FRAME/LOGIC/SPARK framework sections and the FAQ were removed. `template-landing.php` still has the old content
 - **v1.5 — 2026-08-09** — Corrected the origin story timeline with verified career dates (Micron, Educare4u, Accurova's ACRA registration, TheBooleanJulian's ramp-up, BNI Crescendo), and added the branded logo mark to the nav, favicon, and BNI subpage header
 - **v1.4 — 2026-07-31** — Added an animated Saturn-ring-style photo orbit to the hero with per-focus icon/label satellites, moved the name to a single-line heading with an oversized faded wordmark behind the orbit, and fixed centering/spacing issues that came with it
 - **v1.3 — 2026-07-31** — Switched to a dual AGPLv3 / commercial license

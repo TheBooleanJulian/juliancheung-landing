@@ -4,1002 +4,812 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julian Cheung Jun Yan — Photographer · Developer · Educator</title>
-<meta name="description" content="Singapore-based photographer, developer and educator. Founder of Accurova (SME500 2026). NUS Engineering graduate. Precision, Innovation, and real results.">
+<meta name="description" content="Singapore-based photographer, developer and educator. Founder of Accurova (SME500 2026). A systems-oriented creator building tools, businesses and creative work.">
 <link rel="icon" type="image/png" href="assets/juliancheung-logo.png">
+<script>
+// Theme: follow prefers-color-scheme first, then remember the visitor's choice.
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --void:#050508; --deep:#0B0B12; --surface:#111118; --raised:#18181F; --card:#1C1C26;
-  --border:rgba(255,255,255,0.07); --border-mid:rgba(255,255,255,0.12);
-  --teal:#00D4C8; --teal-dim:rgba(0,212,200,0.1); --teal-glow:rgba(0,212,200,0.25);
-  --gold:#F5C842; --gold-dim:rgba(245,200,66,0.10);
-  --purple:#9B7FFF; --purple-dim:rgba(155,127,255,0.1);
-  --t1:#F0EEE8; --t2:#A0A0B8; --t3:#5A5A72;
-  --fd:'Space Grotesk',system-ui,sans-serif; --fm:'JetBrains Mono',monospace;
-  --r:12px; --rs:8px;
+/* ── Julian Unified UI tokens (tbj-brand dist/tokens.css) ── */
+:root{
+  color-scheme:dark light;
+  --font-display:"Chakra Petch","Rajdhani",system-ui,sans-serif;
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --radius-sm:2px;--radius-md:6px;--radius-lg:10px;--radius-pill:999px;
+  --dur-fast:120ms;--dur-base:200ms;--dur-slow:360ms;--ease-out:cubic-bezier(0.2,0.8,0.2,1);
+  --bg:#05060d;--surface:#0b0e1a;--surface-raised:#121629;--surface-overlay:#1a2040;
+  --line:#262d52;--line-strong:#6370b6;
+  --ink:#e8ecff;--ink-muted:#9ca5d4;--ink-faint:#8089bd;
+  --cyan:#00e5ff;--magenta:#ff2bd6;--cyan-ink:#19e6ff;--magenta-ink:#ff6be2;
+  --cyan-tint:rgba(0,229,255,0.10);--magenta-tint:rgba(255,43,214,0.12);
+  --on-accent:#02101a;--focus-ring:var(--cyan-ink);--success:#2de2a6;
+  --glow-cyan:0 0 0 1px rgba(0,229,255,0.55),0 0 18px rgba(0,229,255,0.30);
+  --glow-magenta:0 0 0 1px rgba(255,43,214,0.55),0 0 18px rgba(255,43,214,0.30);
+  --elevation:0 12px 32px rgba(0,0,0,0.55);
+  --orb-glow:0.55;
 }
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f3f5ff;--surface:#ffffff;--surface-raised:#eaeefc;--surface-overlay:#dde3f9;
+    --line:#cdd4f0;--line-strong:#6c76a8;--ink:#0b1030;--ink-muted:#414a78;--ink-faint:#5a6391;
+    --cyan:#00c8e8;--magenta:#f01fc8;--cyan-ink:#00657d;--magenta-ink:#a8008a;
+    --cyan-tint:rgba(0,101,125,0.08);--magenta-tint:rgba(168,0,138,0.08);--success:#00704f;
+    --glow-cyan:0 0 0 1px rgba(0,101,125,0.60),0 4px 14px rgba(0,200,232,0.28);
+    --glow-magenta:0 0 0 1px rgba(168,0,138,0.60),0 4px 14px rgba(240,31,200,0.25);
+    --elevation:0 12px 28px rgba(11,16,48,0.16);--orb-glow:0.4;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f3f5ff;--surface:#ffffff;--surface-raised:#eaeefc;--surface-overlay:#dde3f9;
+  --line:#cdd4f0;--line-strong:#6c76a8;--ink:#0b1030;--ink-muted:#414a78;--ink-faint:#5a6391;
+  --cyan:#00c8e8;--magenta:#f01fc8;--cyan-ink:#00657d;--magenta-ink:#a8008a;
+  --cyan-tint:rgba(0,101,125,0.08);--magenta-tint:rgba(168,0,138,0.08);--success:#00704f;
+  --glow-cyan:0 0 0 1px rgba(0,101,125,0.60),0 4px 14px rgba(0,200,232,0.28);
+  --glow-magenta:0 0 0 1px rgba(168,0,138,0.60),0 4px 14px rgba(240,31,200,0.25);
+  --elevation:0 12px 28px rgba(11,16,48,0.16);--orb-glow:0.4;
+}
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--void);color:var(--t1);font-family:var(--fd);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.signal{background:linear-gradient(90deg,var(--cyan),var(--magenta))}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:rgba(5,5,8,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
-.nwm{font-size:15px;font-weight:600;letter-spacing:-0.02em;display:flex;align-items:center}.nwm span{color:var(--teal)}
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:transparent;color:var(--ink);font:600 13px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:box-shadow var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.btn:hover{border-color:var(--cyan-ink);color:var(--cyan-ink);background:var(--cyan-tint)}
+.btn--primary{background:var(--cyan);border-color:var(--cyan-ink);color:var(--on-accent)}
+.btn--primary:hover{background:var(--cyan);color:var(--on-accent);box-shadow:var(--glow-cyan)}
+.btn--sm{height:34px;padding:0 14px;font-size:11px}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .nwm-logo{height:36px;width:auto;display:block}
-.nlinks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nlinks a{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:600;color:var(--t2);transition:all .2s}.nlinks a:hover{color:var(--teal);background:rgba(255,255,255,0.04);border-color:var(--border-mid)}
-.nlinks .nbtn-primary{background:var(--teal);color:#050508;border-color:var(--teal)}.nlinks .nbtn-primary:hover{background:#00c0b4;color:#050508;box-shadow:0 8px 24px var(--teal-glow)}
-.nlinks .nbtn-secondary{border-color:var(--border-mid);background:rgba(255,255,255,0.03)}.nlinks .nbtn-secondary:hover{border-color:var(--teal);color:var(--teal)}
+.nlinks{display:flex;align-items:center;gap:4px}
+.nlinks a.nl{padding:8px 12px;border-radius:var(--radius-md);font:600 12px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);transition:color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.nlinks a.nl:hover{color:var(--cyan-ink);background:var(--cyan-tint)}
+.nright{display:flex;align-items:center;gap:10px}
+.theme-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:transparent;color:var(--ink-muted);cursor:pointer;font-size:16px;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.theme-btn:hover{color:var(--cyan-ink);border-color:var(--cyan-ink)}
+.theme-btn .moon{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:none}
+:root[data-theme="light"] .theme-btn .moon{display:block}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .theme-btn .sun{display:none}:root:not([data-theme="dark"]) .theme-btn .moon{display:block}}
 
-/* ── HERO ── */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px 40px 140px}
-.hbgl{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 18% 55%,rgba(245,200,66,0.07) 0%,transparent 60%);pointer-events:none}
-.hbgr{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 82% 45%,rgba(0,212,200,0.08) 0%,transparent 60%);pointer-events:none}
-.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 0%,transparent 100%);pointer-events:none}
-.hring{position:absolute;top:50%;left:50%;width:min(760px,90vw);height:min(760px,90vw);transform:translate(-50%,-50%);pointer-events:none;opacity:.55}
-.hring circle{animation:hspin 90s linear infinite;transform-origin:center}
-.hring .r2{animation-direction:reverse;animation-duration:70s}
-@keyframes hspin{to{transform:rotate(360deg)}}
+/* ── Hero ── */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:96px 24px 72px}
+.hgrid{position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,black 0%,transparent 100%);opacity:.7;pointer-events:none}
+.hc{position:relative;z-index:1;text-align:center;width:100%;max-width:1240px}
+.hey{font:500 12px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-ink);display:flex;align-items:center;justify-content:center;gap:10px}
+.hey::before,.hey::after{content:'';width:28px;height:1px;background:var(--cyan-ink);opacity:.5}
+.hname{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;z-index:0;font:700 clamp(48px,11.5vw,190px)/1 var(--font-display);letter-spacing:-0.02em;text-transform:uppercase;white-space:nowrap;color:var(--ink);opacity:.05;pointer-events:none}
 
-/* ── HERO PHOTO ORBIT (Saturn-ring style: flat ellipse, near side large/front, far side small/behind) ── */
-.horbit{position:relative;width:min(1200px,94vw);height:640px;margin:0 auto 24px;--rx:420px;--ry:132px;--photo:360px}
-.horbit-photo{position:absolute;top:50%;left:50%;width:var(--photo);height:var(--photo);margin:calc(var(--photo) / -2) 0 0 calc(var(--photo) / -2);z-index:2;display:flex;align-items:center;justify-content:center}
-.horbit-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-.orbit-ellipse{position:absolute;top:50%;left:50%;width:calc(var(--rx) * 2);height:calc(var(--ry) * 2);margin-top:calc(var(--ry) * -1);margin-left:calc(var(--rx) * -1);border:1px dashed rgba(255,255,255,0.14);border-radius:50%;z-index:0;pointer-events:none}
-.horbit-sat{position:absolute;top:50%;left:50%;width:140px;margin:-70px 0 0 -70px;animation:orbit-move 28s linear infinite;animation-delay:var(--d)}
-.hs-face{display:flex;flex-direction:column;align-items:center;gap:12px}
-.hs-icon{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;font-size:40px;background:var(--card);border:1px solid var(--border-mid);box-shadow:0 10px 24px rgba(0,0,0,.45);flex-shrink:0}
-.horbit-sat:nth-child(3) .hs-icon{border-color:rgba(245,200,66,0.4)}
-.horbit-sat:nth-child(4) .hs-icon{border-color:rgba(0,212,200,0.4)}
-.horbit-sat:nth-child(5) .hs-icon{border-color:rgba(130,170,255,0.4)}
-.horbit-sat:nth-child(6) .hs-icon{border-color:rgba(155,127,255,0.4)}
-.horbit-sat:nth-child(7) .hs-icon{border-color:rgba(255,107,157,0.4)}
-.hs-label{font-family:var(--fm);font-size:20px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+/* Orbit: flat ellipse; near side large and in front, far side small and behind the photo */
+.horbit{position:relative;width:min(1200px,100%);height:560px;margin:8px auto 0;--rx:min(430px,35vw);--ry:128px;--photo:350px;--sat:132px;--orb:78px}
+.horbit-photo{position:absolute;top:50%;left:50%;width:var(--photo);height:var(--photo);margin:calc(var(--photo) / -2) 0 0 calc(var(--photo) / -2);z-index:2;pointer-events:none}
+.horbit-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.orbit-ellipse{position:absolute;top:50%;left:50%;width:calc(var(--rx) * 2);height:calc(var(--ry) * 2);margin:calc(var(--ry) * -1) 0 0 calc(var(--rx) * -1);border:1px dashed var(--line-strong);opacity:.6;border-radius:50%;pointer-events:none}
+.horbit-sat{position:absolute;top:50%;left:50%;width:var(--sat);margin:calc(var(--sat) / -2) 0 0 calc(var(--sat) / -2);display:flex;flex-direction:column;align-items:center;gap:12px;animation:orbit-move 32s linear infinite;animation-delay:var(--d);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+/* Hovering or focusing any planet halts the orbit so it can be clicked */
+.horbit:has(.horbit-sat:hover,.horbit-sat:focus-visible) .horbit-sat{animation-play-state:paused}
+.horbit-sat:hover,.horbit-sat:focus-visible{z-index:6 !important;opacity:1 !important}
+
+.orb{--c:var(--cyan);position:relative;width:var(--orb);height:var(--orb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--orb) * .42);color:var(--on-accent);
+  background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--c) 35%,white) 0%,var(--c) 38%,color-mix(in srgb,var(--c) 45%,#02040c) 100%);
+  box-shadow:0 0 22px 4px color-mix(in srgb,var(--c) calc(var(--orb-glow) * 100%),transparent),inset 0 -6px 14px rgba(0,0,0,.35);
+  transition:transform var(--dur-slow) var(--ease-out);animation:orb-breathe 4s ease-in-out infinite}
+.orb::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
+.orb svg{stroke-width:1.8}
+.horbit-sat.mag .orb{--c:var(--magenta)}
+.horbit-sat:hover .orb,.horbit-sat:focus-visible .orb{transform:scale(1.32);animation:orb-pulse 1.1s ease-in-out infinite}
+.horbit-sat:hover .orb::after,.horbit-sat:focus-visible .orb::after{animation:orb-ripple 1.1s ease-out infinite}
+@keyframes orb-breathe{50%{box-shadow:0 0 30px 8px color-mix(in srgb,var(--c) calc(var(--orb-glow) * 100%),transparent),inset 0 -6px 14px rgba(0,0,0,.35)}}
+@keyframes orb-pulse{
+  0%,100%{box-shadow:0 0 26px 6px color-mix(in srgb,var(--c) 70%,transparent),inset 0 -6px 14px rgba(0,0,0,.3)}
+  50%{box-shadow:0 0 56px 18px color-mix(in srgb,var(--c) 85%,transparent),inset 0 -6px 14px rgba(0,0,0,.3)}}
+@keyframes orb-ripple{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+.hs-label{font:600 15px/1.1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap;transition:color var(--dur-fast) var(--ease-out)}
+.hs-go{display:block;white-space:nowrap;font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:var(--cyan-ink);opacity:0;margin-top:6px;transition:opacity var(--dur-fast) var(--ease-out)}
+.horbit-sat.mag .hs-go{color:var(--magenta-ink)}
+.horbit-sat:hover .hs-label,.horbit-sat:focus-visible .hs-label{color:var(--ink)}
+.horbit-sat:hover .hs-go,.horbit-sat:focus-visible .hs-go{opacity:1}
 @keyframes orbit-move{
-  0%    {transform:translate(var(--rx),0) scale(0.9);            z-index:3; opacity:1}
-  12.5% {transform:translate(calc(var(--rx) * 0.707),calc(var(--ry) * 0.707)) scale(1.2);  z-index:3; opacity:1}
-  25%   {transform:translate(0,var(--ry)) scale(1.35);            z-index:3; opacity:1}
-  37.5% {transform:translate(calc(var(--rx) * -0.707),calc(var(--ry) * 0.707)) scale(1.2); z-index:3; opacity:1}
-  50%   {transform:translate(calc(var(--rx) * -1),0) scale(0.9);  z-index:1; opacity:.85}
-  62.5% {transform:translate(calc(var(--rx) * -0.707),calc(var(--ry) * -0.707)) scale(0.62); z-index:1; opacity:.7}
-  75%   {transform:translate(0,calc(var(--ry) * -1)) scale(0.5);  z-index:1; opacity:.65}
-  87.5% {transform:translate(calc(var(--rx) * 0.707),calc(var(--ry) * -0.707)) scale(0.62); z-index:1; opacity:.7}
-  100%  {transform:translate(var(--rx),0) scale(0.9);             z-index:3; opacity:1}
+  0%    {transform:translate(var(--rx),0) scale(.9);z-index:3;opacity:1}
+  12.5% {transform:translate(calc(var(--rx) * .707),calc(var(--ry) * .707)) scale(1.15);z-index:3;opacity:1}
+  25%   {transform:translate(0,var(--ry)) scale(1.28);z-index:3;opacity:1}
+  37.5% {transform:translate(calc(var(--rx) * -.707),calc(var(--ry) * .707)) scale(1.15);z-index:3;opacity:1}
+  50%   {transform:translate(calc(var(--rx) * -1),0) scale(.9);z-index:1;opacity:.9}
+  62.5% {transform:translate(calc(var(--rx) * -.707),calc(var(--ry) * -.707)) scale(.66);z-index:1;opacity:.75}
+  75%   {transform:translate(0,calc(var(--ry) * -1)) scale(.55);z-index:1;opacity:.7}
+  87.5% {transform:translate(calc(var(--rx) * .707),calc(var(--ry) * -.707)) scale(.66);z-index:1;opacity:.75}
+  100%  {transform:translate(var(--rx),0) scale(.9);z-index:3;opacity:1}
 }
-@media (max-width:640px){
-  .horbit{height:480px;--rx:260px;--ry:84px;--photo:260px}
-  .hs-icon{width:76px;height:76px;font-size:34px}
-  .hs-label{font-size:18px}
-}
-@media (prefers-reduced-motion: reduce){.hring circle,.horbit-sat{animation:none}}
-.hc{position:relative;z-index:1;text-align:center;max-width:1240px;width:100%}
-.hey{font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:10px}
-.hey::before,.hey::after{content:'';display:block;width:32px;height:1px;background:var(--teal);opacity:.5}
-.hname{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;z-index:0;text-align:center;font-size:clamp(70px,16vw,240px);font-weight:700;letter-spacing:-0.04em;line-height:1;white-space:nowrap;color:var(--t1);opacity:.08;pointer-events:none;margin:0}
-.hline{height:3px;width:80px;margin:16px auto 28px;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:99px}
-.hroles{font-size:clamp(18px,2.5vw,24px);font-weight:400;color:var(--t2);margin-bottom:32px;min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px}
-.hroles .st{color:var(--t3)}
-#role-text{color:var(--teal);font-weight:600;transition:opacity .3s}
-.cur{display:inline-block;width:2px;height:1.1em;background:var(--teal);margin-left:2px;vertical-align:middle;animation:blink .9s step-end infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.htag{font-size:17px;color:var(--t2);max-width:520px;margin:0 auto 44px;line-height:1.75}
-.htag strong{color:var(--t1);font-weight:600}
-.hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn-p{padding:14px 32px;background:var(--teal);color:#050508;font-family:var(--fd);font-weight:700;font-size:15px;border-radius:8px;display:inline-block;transition:transform .15s,box-shadow .15s}
-.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--teal-glow)}
-.btn-s{padding:13px 32px;background:transparent;color:var(--t1);font-family:var(--fd);font-weight:600;font-size:15px;border-radius:8px;border:1px solid var(--border-mid);display:inline-block;transition:border-color .2s,color .2s}
-.btn-s:hover{border-color:var(--teal);color:var(--teal)}
-.hscroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
-.sdot{width:20px;height:32px;border:1px solid var(--border-mid);border-radius:10px;display:flex;align-items:flex-start;justify-content:center;padding-top:5px}
-.sdot::after{content:'';width:4px;height:8px;background:var(--teal);border-radius:99px;animation:sd 1.8s ease-in-out infinite}
-@keyframes sd{0%,100%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:0}}
+.hhint{font:500 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:-8px}
+.hline{height:2px;width:96px;margin:22px auto 22px;border-radius:99px}
+.htitle{font:700 clamp(26px,3.6vw,44px)/1.1 var(--font-display);letter-spacing:.02em;text-transform:uppercase}
+.hroles{font:400 clamp(17px,2.2vw,21px)/1.4 var(--font-sans);color:var(--ink-muted);margin:14px 0 30px;min-height:30px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#role-text{color:var(--cyan-ink);font-weight:600;transition:opacity var(--dur-base) var(--ease-out)}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-/* ── CRED STRIP ── */
-#cred{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
-.mtrack{display:flex;align-items:center;animation:mq 30s linear infinite;white-space:nowrap}
+/* ── Cred strip ── */
+#cred{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.mtrack{display:flex;width:max-content;animation:mq 40s linear infinite}
 .mtrack:hover{animation-play-state:paused}
-@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.ci{display:flex;align-items:center;gap:10px;padding:18px 44px;font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap;border-right:1px solid var(--border)}
-.ci .n{font-family:var(--fm);font-size:17px;font-weight:700;color:var(--teal)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ci{display:flex;align-items:center;gap:10px;padding:16px 36px;font-size:13px;color:var(--ink-muted);white-space:nowrap;border-right:1px solid var(--line)}
+.ci .n{font:700 16px/1 var(--font-display);letter-spacing:.04em;color:var(--cyan-ink)}
 
-/* ── LAYOUT ── */
-.sec{padding:96px 40px;max-width:1160px;margin:0 auto}
-.sec-bg{padding:96px 0}
-.sec-in{max-width:1160px;margin:0 auto;padding:0 40px}
-.slbl{font-family:var(--fm);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-.stit{font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:20px}
-.ssub{font-size:17px;color:var(--t2);line-height:1.75}
-.sdiv{width:100%;height:1px;background:var(--border)}
-.fi{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
-.fi.vis{opacity:1;transform:translateY(0)}
+/* ── Layout ── */
+.sec{padding:96px 32px;max-width:1160px;margin:0 auto}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.slbl{font:500 11px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan-ink);margin-bottom:14px}
+.stit{font:700 clamp(30px,4vw,48px)/1.08 var(--font-display);letter-spacing:.01em;text-transform:uppercase;margin-bottom:14px}
+.ssub{font-size:17px;color:var(--ink-muted);max-width:560px}
+.center{text-align:center}.center .ssub{margin:0 auto}
+.fi{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.fi.vis{opacity:1;transform:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:500 11px/1 var(--font-mono);letter-spacing:.03em;color:var(--ink-muted);white-space:nowrap}
+.live{color:var(--success);border-color:currentColor}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 
-/* ── STORY ── */
-.story-layout{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
-.story-spine{display:flex;flex-direction:column;gap:0;position:relative}
-.story-spine::before{content:'';position:absolute;left:16px;top:24px;bottom:24px;width:1px;background:linear-gradient(to bottom,var(--gold),var(--teal),var(--purple));opacity:.3}
-.story-node{display:flex;align-items:flex-start;gap:20px;padding:20px 0}
-.s-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;border:1px solid var(--border)}
-.s-dot.eng{background:var(--gold-dim);border-color:rgba(245,200,66,0.3)}
-.s-dot.photo{background:var(--teal-dim);border-color:rgba(0,212,200,0.3)}
-.s-dot.code{background:rgba(130,170,255,0.1);border-color:rgba(130,170,255,0.3)}
-.s-dot.teach{background:var(--purple-dim);border-color:rgba(155,127,255,0.3)}
-.s-dot.corp{background:rgba(255,107,157,0.1);border-color:rgba(255,107,157,0.3)}
-.s-year{font-family:var(--fm);font-size:11px;color:var(--t3);margin-bottom:4px}
-.s-title{font-size:15px;font-weight:600;margin-bottom:4px}
-.s-desc{font-size:13px;color:var(--t2);line-height:1.6}
-.story-text p{font-size:17px;color:var(--t2);line-height:1.85;margin-bottom:20px}
-.story-text p:last-child{margin-bottom:0}
-.story-text strong{color:var(--t1);font-weight:600}
-.story-quote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--teal);background:var(--card);border-radius:0 var(--rs) var(--rs) 0;font-size:18px;font-weight:500;color:var(--t1);line-height:1.65;font-style:italic}
+/* ── Two halves ── */
+.halves{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:56px}
+.half{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px}
+.half h3{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.half h3 svg{font-size:24px;color:var(--cyan-ink)}
+.half p{font-size:14px;color:var(--ink-muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);font-size:13px;color:var(--ink)}
+.chip svg{color:var(--cyan-ink);font-size:15px}
+.fuse{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.fuse-ring{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);background:var(--surface);position:relative}
+.fuse-ring::before{content:'';position:absolute;inset:-6px;border-radius:50%;padding:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.fuse-ring span{font:700 13px/1.15 var(--font-display);letter-spacing:.1em;text-transform:uppercase}
+.fuse small{font:500 11px/1.4 var(--font-mono);color:var(--ink-faint);max-width:140px}
 
-/* ── DIFFERENTIATORS ── */
-.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
-.diff-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;transition:border-color .3s,transform .3s}
-.diff-card:hover{border-color:var(--border-mid);transform:translateY(-3px)}
-.diff-icon{font-size:28px;margin-bottom:16px}
-.diff-title{font-size:16px;font-weight:700;margin-bottom:10px}
-.diff-desc{font-size:13px;color:var(--t2);line-height:1.65}
+/* ── Ecosystem constellation ── */
+.eco{position:relative;margin:56px auto 0;max-width:900px;height:520px}
+.eco svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eco-ring{position:absolute;inset:6% 2%;border:1px dashed var(--line-strong);border-radius:50%;opacity:.7}
+.eco-ring-label{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);background:var(--bg);padding:4px 12px;font:500 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface-raised);border:1px solid var(--cyan-ink);box-shadow:var(--glow-cyan);text-align:center}
+.hub img{width:54px;height:auto}
+.hub span{font:600 11px/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.node{position:absolute;width:230px;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.node:hover{border-color:var(--cyan-ink);transform:translateY(-3px)}
+.node-h{display:flex;align-items:center;gap:10px;font:700 14px/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.node-h .ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cyan-tint);color:var(--cyan-ink);font-size:17px}
+.node .chips{gap:6px}.node .tag{height:22px;font-size:10.5px}
+.n1{top:4%;left:2%}.n2{top:4%;right:2%}.n3{top:66%;left:2%}.n4{top:66%;right:2%}
 
-/* ── PIXEL FRAMEWORK ── */
-#pixel{background:var(--deep)}
-.pixel-header{text-align:center;margin-bottom:64px}
-.pixel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.pix{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 20px;text-align:center;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
-.pix::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;opacity:.7}
-.pix:nth-child(1)::before{background:var(--gold)}
-.pix:nth-child(2)::before{background:var(--teal)}
-.pix:nth-child(3)::before{background:#82AAFF}
-.pix:nth-child(4)::before{background:var(--purple)}
-.pix:nth-child(5)::before{background:#FF6B9D}
-.pix:hover{border-color:var(--border-mid);transform:translateY(-4px)}
-.pix-letter{font-size:56px;font-weight:700;letter-spacing:-0.05em;line-height:1;margin-bottom:8px}
-.pix:nth-child(1) .pix-letter{color:var(--gold)}
-.pix:nth-child(2) .pix-letter{color:var(--teal)}
-.pix:nth-child(3) .pix-letter{color:#82AAFF}
-.pix:nth-child(4) .pix-letter{color:var(--purple)}
-.pix:nth-child(5) .pix-letter{color:#FF6B9D}
-.pix-word{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--t1)}
-.pix-desc{font-size:12px;color:var(--t2);line-height:1.65}
-.pixel-note{text-align:center;margin-top:40px;font-size:14px;color:var(--t3);font-style:italic}
+/* ── Method pipeline ── */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;position:relative}
+.pipe::before{content:'';position:absolute;top:38px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta));opacity:.55}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px;position:relative}
+.step-ic{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--cyan-ink);background:var(--surface-raised);border:1px solid var(--line-strong);margin-bottom:16px;position:relative;z-index:1;transition:box-shadow var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.step:hover .step-ic{border-color:var(--cyan-ink);box-shadow:var(--glow-cyan)}
+.step-n{font:500 11px/1 var(--font-mono);color:var(--ink-faint);margin-bottom:6px}
+.step-t{font:700 16px/1.1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.step-d{font-size:13px;color:var(--ink-muted);line-height:1.5}
+.case{margin-top:44px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface-raised);display:grid;grid-template-columns:200px repeat(5,1fr);overflow:hidden}
+.case>div{padding:16px 14px;border-left:1px solid var(--line);font:400 12.5px/1.45 var(--font-mono);color:var(--ink-muted)}
+.case>div:first-child{border-left:0;display:flex;flex-direction:column;justify-content:center;gap:4px;font:600 12px/1.3 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.case>div:first-child small{font:500 10.5px/1 var(--font-mono);letter-spacing:.08em;color:var(--cyan-ink)}
 
-/* ── VENTURES ── */
-.v-header{text-align:center;margin-bottom:56px}
-.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.vc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:36px 32px;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
-.vc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;opacity:0;transition:opacity .3s}
-.vc.photo::before{background:linear-gradient(90deg,var(--gold),#E8A020)}
-.vc.code::before{background:linear-gradient(90deg,var(--teal),#0097A7)}
-.vc.edu::before{background:linear-gradient(90deg,var(--purple),#7C5CBF)}
-.vc:hover{border-color:var(--border-mid);transform:translateY(-4px)}.vc:hover::before{opacity:1}
-.v-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:22px}
-.vc.photo .v-icon{background:var(--gold-dim)}.vc.code .v-icon{background:var(--teal-dim)}.vc.edu .v-icon{background:var(--purple-dim)}
-.v-name{font-size:21px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
-.v-badge{font-family:var(--fm);font-size:11px;font-weight:500;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
-.v-desc{font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:22px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{font-family:var(--fm);font-size:11px;padding:4px 10px;border-radius:4px;background:rgba(255,255,255,0.05);color:var(--t2);border:1px solid var(--border)}
+/* ── Projects ── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:36px 0 32px}
+.fbtn{height:34px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:transparent;color:var(--ink-muted);font:600 11px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all var(--dur-fast) var(--ease-out)}
+.fbtn:hover{color:var(--cyan-ink);border-color:var(--cyan-ink)}
+.fbtn[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan-ink);color:var(--on-accent)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proj{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;min-height:168px;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out)}
+.proj:hover{border-color:var(--cyan-ink);transform:translateY(-3px)}
+.proj[hidden]{display:none}
+.proj-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--cyan-ink);background:var(--cyan-tint)}
+.proj-n{font:700 16px/1.15 var(--font-display);letter-spacing:.05em;text-transform:uppercase}
+.proj-d{font-size:13px;color:var(--ink-muted);line-height:1.45}
+.proj-f{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.proj .arr{position:absolute;top:18px;right:18px;color:var(--ink-faint);font-size:16px;transition:color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+a.proj:hover .arr{color:var(--cyan-ink);transform:translate(2px,-2px)}
 
-/* ── MINI FRAMEWORK BADGES ── */
-.mfw{margin-top:20px;padding:16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--rs)}
-.mfw-label{font-family:var(--fm);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
-.mfw-name{font-size:14px;font-weight:700;margin-bottom:8px}
-.mfw-steps{display:flex;gap:8px;flex-wrap:wrap}
-.mfw-step{font-family:var(--fm);font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid var(--border)}
-.vc.photo .mfw-step{color:var(--gold);border-color:rgba(245,200,66,.25);background:var(--gold-dim)}
-.vc.code .mfw-step{color:var(--teal);border-color:rgba(0,212,200,.25);background:var(--teal-dim)}
-.vc.edu .mfw-step{color:var(--purple);border-color:rgba(155,127,255,.25);background:var(--purple-dim)}
+/* ── Ventures ── */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.vc{display:flex;flex-direction:column;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;transition:border-color var(--dur-fast) var(--ease-out)}
+.vc:hover{border-color:var(--cyan-ink)}
+.vc-h{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.vc-ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--on-accent);background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--cyan) 35%,white),var(--cyan) 45%,color-mix(in srgb,var(--cyan) 50%,#02040c));box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 40%,transparent)}
+.vc-n{font:700 20px/1.1 var(--font-display);letter-spacing:.06em;text-transform:uppercase}
+.vc-k{font:500 11px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px}
+.stat b{display:block;font:700 26px/1 var(--font-display);letter-spacing:.02em;margin-bottom:4px}
+.stat span{font-size:12px;color:var(--ink-muted)}
+.vc .chips{margin-bottom:22px}.vc .chip{font-size:12px;padding:5px 10px}
+.vc .btn{margin-top:auto;align-self:flex-start}
+.media{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
 
-/* ── ACCUROVA DEEP ── */
-.a-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.astats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
-.sc{background:var(--raised);border:1px solid var(--border);border-radius:var(--rs);padding:20px}
-.sc .n{font-size:34px;font-weight:700;letter-spacing:-0.04em;color:var(--gold);line-height:1;margin-bottom:4px}
-.sc .l{font-size:13px;color:var(--t2)}
-.svc-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border)}
-.svc-item:last-child{border-bottom:none}
-.svc-n{font-family:var(--fm);font-size:11px;color:var(--t3);padding-top:2px;min-width:26px}
-.svc-t{font-size:15px;font-weight:600;margin-bottom:4px}
-.svc-d{font-size:13px;color:var(--t2);line-height:1.6}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:155px 95px 155px;gap:6px;border-radius:var(--r);overflow:hidden}
-.pc{border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pc svg{width:34%;height:34%;opacity:.5;stroke:#fff;transition:opacity .3s,transform .3s}
-.pc:hover svg{opacity:.85;transform:scale(1.08)}
-.pc::after{content:attr(data-label);position:absolute;bottom:8px;left:8px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.7);background:rgba(0,0,0,.4);padding:3px 7px;border-radius:3px;backdrop-filter:blur(4px)}
-.pc:nth-child(1){background:linear-gradient(135deg,#1A0F00,#4A2800);grid-column:1/3}
-.pc:nth-child(2){background:linear-gradient(135deg,#0A0F1A,#132040)}
-.pc:nth-child(3){background:linear-gradient(160deg,#160816,#2C1028)}
-.pc:nth-child(4){background:linear-gradient(135deg,#0B1A0B,#1A3018)}
-.pc:nth-child(5){background:linear-gradient(135deg,#1A1200,#4A3800);grid-column:2/4}
-.pc:nth-child(6){background:radial-gradient(ellipse at 30% 40%,#001A1A,#000810);grid-column:1/4}
-.award-b{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,.25);border-radius:8px;font-size:13px;font-weight:600;color:var(--gold);margin-top:20px}
-.media-s{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.mtag{font-family:var(--fm);font-size:11px;padding:5px 12px;border-radius:4px;border:1px solid var(--border-mid);color:var(--t2)}
-.frame-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:32px}
-.fg{background:var(--raised);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center}
-.fg-l{font-size:24px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px}
-.fg-w{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:4px}
-.fg-d{font-size:11px;color:var(--t2);line-height:1.5}
+/* ── Journey ── */
+.tl{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:56px}
+.tl::before{content:'';position:absolute;top:27px;left:4%;right:4%;height:1px;background:var(--line-strong)}
+.tn{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tn-dot{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--cyan-ink);background:var(--surface-raised);border:1px solid var(--line-strong);margin-bottom:14px;position:relative;z-index:1}
+.tn:last-child .tn-dot{border-color:var(--cyan-ink);box-shadow:var(--glow-cyan)}
+.tn-y{font:600 15px/1 var(--font-display);letter-spacing:.06em;margin-bottom:6px}
+.tn-t{font-size:12.5px;color:var(--ink-muted);line-height:1.4}
 
-/* ── TECH DEEP ── */
-.tech-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.tw{background:#0E1117;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.tbar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#161B22;border-bottom:1px solid var(--border)}
-.td{width:11px;height:11px;border-radius:50%}
-.td.r{background:#FF5F56}.td.y{background:#FFBD2E}.td.g{background:#27C93F}
-.tt{font-family:var(--fm);font-size:12px;color:var(--t3);margin-left:8px}
-.tbody{padding:20px;font-family:var(--fm);font-size:13px;line-height:1.9}
-.tp{color:var(--teal)}.tcm{color:#4A4A60}.ts{color:var(--gold)}.tk{color:#BB86FC}.tf{color:#82AAFF}
-.plist{display:flex;flex-direction:column;gap:14px;margin-top:36px}
-.pcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:18px 20px;transition:border-color .25s}
-.pcard:hover{border-color:rgba(0,212,200,.3)}
-.pc-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.pc-n{font-size:15px;font-weight:600}
-.pc-t{font-family:var(--fm);font-size:10px;padding:3px 8px;border-radius:3px;background:var(--teal-dim);color:var(--teal)}
-.pc-wip{font-family:var(--fm);font-size:10px;padding:3px 8px;border-radius:3px;background:rgba(245,200,66,.1);color:var(--gold)}
-.pc-d{font-size:13px;color:var(--t2);line-height:1.6}
-.spills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sp{font-family:var(--fm);font-size:11px;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,.04);color:var(--t3);border:1px solid var(--border)}
-.logic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:32px}
-.lg{background:var(--raised);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center}
-.lg-l{font-size:24px;font-weight:700;color:var(--teal);line-height:1;margin-bottom:4px}
-.lg-w{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:4px}
-.lg-d{font-size:11px;color:var(--t2);line-height:1.5}
+/* ── Road ahead ── */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px;counter-reset:st}
+.stage{position:relative;padding:24px 20px 20px;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.stage::before{content:'';position:absolute;top:0;left:0;height:3px;width:calc(var(--p) * 1%);background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+.stage-n{font:500 11px/1 var(--font-mono);color:var(--ink-faint);letter-spacing:.1em;margin-bottom:14px}
+.stage-ic{font-size:28px;color:var(--cyan-ink);margin-bottom:12px}
+.stage-t{font:700 17px/1.1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.stage ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.stage li{display:flex;gap:8px;font-size:13px;color:var(--ink-muted);line-height:1.4}
+.stage li::before{content:'';width:5px;height:5px;margin-top:7px;border-radius:50%;background:var(--cyan-ink);flex-shrink:0}
 
-/* ── TUTOR SECTION ── */
-#tutor{background:var(--surface)}
-.tutor-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.tutor-brands{display:flex;flex-direction:column;gap:16px;margin-top:32px}
-.tbrand{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px 26px;transition:border-color .3s}
-.tbrand:hover{border-color:var(--border-mid)}
-.tb-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.tb-icon{font-size:24px;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.tbrand.private .tb-icon{background:var(--purple-dim)}
-.tbrand.centre .tb-icon{background:rgba(130,170,255,.1)}
-.tb-name{font-size:16px;font-weight:700}
-.tb-type{font-family:var(--fm);font-size:11px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase}
-.tb-desc{font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:14px}
-.tb-pills{display:flex;flex-wrap:wrap;gap:6px}
-.spark-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:36px}
-.sg{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:16px 10px;text-align:center}
-.sg-l{font-size:24px;font-weight:700;color:var(--purple);line-height:1;margin-bottom:4px}
-.sg-w{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:4px}
-.sg-d{font-size:11px;color:var(--t2);line-height:1.5}
+/* ── Testimonials ── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.tc{display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.tst{color:var(--cyan-ink);letter-spacing:3px;font-size:13px}
+.tq{font-size:14.5px;line-height:1.65;color:var(--ink)}
+.tfoot{margin-top:auto;display:flex;align-items:center;gap:10px}
+.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--font-mono);background:var(--cyan-tint);color:var(--cyan-ink)}
+.tp2{font-size:13px;font-weight:600}.tr{font-size:12px;color:var(--ink-faint)}
 
-/* ── COMMUNITY ── */
-.com-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:52px}
-.com-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 28px}
-.com-icon{font-size:28px;margin-bottom:16px}
-.com-title{font-size:20px;font-weight:700;margin-bottom:10px}
-.com-desc{font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:16px}
-.bni-b{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--teal-dim);border:1px solid rgba(0,212,200,.2);border-radius:var(--rs);margin:14px 0;font-size:13px;font-weight:600;color:var(--teal)}
-.eitems{display:flex;flex-direction:column;gap:7px}
-.eitem{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--t2)}
-.eitem::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:7px}
+/* ── Contact ── */
+#contact .ssub{margin:0 auto 32px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:960px;margin:40px auto 0}
+.cl{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);text-align:center;transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.cl:hover{border-color:var(--cyan-ink);box-shadow:var(--glow-cyan);transform:translateY(-3px)}
+.cl svg{font-size:26px;color:var(--cyan-ink)}
+.cl b{font:600 13px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase}
+.cl small{font:400 11.5px/1.2 var(--font-mono);color:var(--ink-faint)}
 
-/* ── TESTIMONIALS ── */
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px;transition:border-color .25s}
-.tc:hover{border-color:var(--border-mid)}
-.tst{color:var(--gold);font-size:14px;margin-bottom:12px;letter-spacing:2px}
-.tq{font-size:13px;color:var(--t1);line-height:1.75;margin-bottom:18px;font-style:italic}
-.tq::before{content:'"';color:var(--teal);font-style:normal}
-.tq::after{content:'"';color:var(--teal);font-style:normal}
-.tfoot{display:flex;align-items:center;gap:10px}
-.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:12px;font-weight:700;flex-shrink:0}
-.tav.c1{background:var(--gold-dim);color:var(--gold)}.tav.c2{background:var(--teal-dim);color:var(--teal)}.tav.c3{background:var(--purple-dim);color:var(--purple)}
-.tp2{font-size:13px;font-weight:600;color:var(--t2)}.tr{font-size:12px;color:var(--t3);margin-top:2px}
+footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.f-name{font:600 13px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.f-copy{font:400 11px/1 var(--font-mono);color:var(--ink-faint)}
+.f-links{display:flex;gap:20px}.f-links a{font-size:12px;color:var(--ink-faint);transition:color var(--dur-fast) var(--ease-out)}.f-links a:hover{color:var(--cyan-ink)}
 
-/* ── FAQ ── */
-#faq{background:var(--deep)}
-.faq-list{margin-top:52px;display:flex;flex-direction:column;gap:0;max-width:760px}
-.faq-item{border-bottom:1px solid var(--border)}
-.faq-item:first-child{border-top:1px solid var(--border)}
-.faq-q{display:flex;align-items:center;justify-content:space-between;padding:22px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--t1);gap:20px;list-style:none}
-.faq-q::-webkit-details-marker{display:none}
-.faq-icon{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;transition:background .2s,border-color .2s;color:var(--t2)}
-details[open] .faq-icon{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
-details[open] .faq-icon::after{content:'−'}
-.faq-icon::after{content:'+'}
-.faq-a{padding:0 0 22px;font-size:14px;color:var(--t2);line-height:1.75;max-width:680px}
-
-/* ── FINAL CTA ── */
-#finalcta{background:linear-gradient(135deg,rgba(0,212,200,0.07) 0%,rgba(5,5,8,0) 50%,rgba(245,200,66,0.06) 100%);border-top:1px solid var(--border)}
-.cta-inner{max-width:760px;margin:0 auto;text-align:center;padding:100px 40px}
-.cta-title{font-size:clamp(36px,5vw,58px);font-weight:700;letter-spacing:-0.04em;line-height:1.1;margin-bottom:20px}
-.cta-sub{font-size:17px;color:var(--t2);line-height:1.75;margin-bottom:44px;max-width:520px;margin-left:auto;margin-right:auto}
-.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
-.clinks{display:flex;flex-direction:column;gap:12px;max-width:480px;margin:0 auto}
-.clc{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--raised);border:1px solid var(--border);border-radius:var(--rs);transition:border-color .25s,transform .2s}
-.clc:hover{border-color:var(--teal);transform:translateX(4px)}
-.clc-l{display:flex;align-items:center;gap:12px}
-.clc-ico{font-size:16px;width:32px;text-align:center}
-.clc-lb{font-size:14px;font-weight:600}
-.clc-h{font-size:12px;color:var(--t3);font-family:var(--fm);margin-top:1px}
-.clc-arr{color:var(--t3);transition:color .2s}.clc:hover .clc-arr{color:var(--teal)}
-
-/* ── FOOTER ── */
-footer{background:var(--void);border-top:1px solid var(--border);padding:28px 40px;display:flex;align-items:center;justify-content:space-between}
-.f-name{font-size:13px;font-weight:600;color:var(--t2)}
-.f-copy{font-family:var(--fm);font-size:11px;color:var(--t3)}
-.f-links{display:flex;gap:22px}.f-links a{font-size:12px;color:var(--t3);transition:color .2s}.f-links a:hover{color:var(--teal)}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  nav{padding:0 20px}.nlinks{display:none}
-  #hero{padding:100px 24px 140px}
-  .story-layout,.a-layout,.tech-layout,.tutor-layout{grid-template-columns:1fr;gap:40px}
-  .v-grid,.diff-grid,.tgrid,.com-grid{grid-template-columns:1fr}
-  .pixel-grid{grid-template-columns:repeat(3,1fr)}
-  .frame-grid,.logic-grid,.spark-grid{grid-template-columns:repeat(3,1fr)}
-  .sec{padding:68px 24px}
-  footer{flex-direction:column;gap:14px;text-align:center}
-  .cta-inner{padding:72px 24px}
+/* ── Responsive ── */
+@media (max-width:1020px){
+  .nlinks{display:none}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .vgrid,.tgrid{grid-template-columns:1fr}
+  .halves{grid-template-columns:1fr}
+  .eco{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .eco svg.lines,.eco-ring{display:none}
+  .hub{position:static;transform:none;grid-column:1/-1;justify-self:center;margin-bottom:6px}
+  .node{position:static;width:auto}
+  .case{grid-template-columns:1fr 1fr}
+  .case>div{border-left:0;border-top:1px solid var(--line)}
+  .case>div:first-child{grid-column:1/-1;border-top:0}
+  .tl{grid-template-columns:repeat(4,1fr);row-gap:28px}.tl::before{display:none}
+  .road{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  nav{padding:0 16px}
+  .sec{padding:68px 20px}
+  .horbit{height:470px;--rx:min(270px,33vw);--ry:80px;--photo:240px;--sat:96px;--orb:56px}
+  .hs-label{font-size:11px;letter-spacing:.1em}
+  .pipe{grid-template-columns:1fr;gap:18px}.pipe::before{display:none}
+  .step{flex-direction:row;text-align:left;gap:16px}.step-ic{margin:0;width:60px;height:60px;font-size:24px;flex-shrink:0}
+  .eco{grid-template-columns:1fr}
+  .pgrid,.road{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(2,1fr)}
+  footer{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  /* Freeze the planets where their delays place them, instead of stacking them in the centre */
+  .horbit-sat,.mtrack{animation-play-state:paused}
+  .orb,.horbit-sat:hover .orb,.horbit-sat:hover .orb::after,.horbit-sat:focus-visible .orb,.horbit-sat:focus-visible .orb::after{animation:none}
+  *{transition:none !important}
+  .fi{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2.5 2 9.5 2 12 0v-5M22 9v5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><circle cx="12" cy="12" r="2.2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.9l-.9 3.6a2.4 2.4 0 0 1-4.1 1L14 15h-4l-2.4 2.5a2.4 2.4 0 0 1-4.1-1l-.9-3.6A4 4 0 0 1 6.5 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><circle cx="19" cy="18.5" r="2.5"/><path d="M7.3 11l9.4-4.3M7.3 13l9.4 4.3"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9L5 19.6l.2-4.5a3 3 0 0 1 .9-2z"/><path d="M12 6l6 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+  <symbol id="i-moonc" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c2-6 7-9 14-9 0 7-3 12-9 14z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><rect x="10" y="14" width="4" height="7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 4l-5 4-5-2-5 4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+</svg>
+
+<!-- ═══════════ NAV ═══════════ -->
 <nav>
-  <a href="#hero" class="nwm"><img src="assets/juliancheung-logo.png" alt="Julian Cheung" class="nwm-logo"></a>
+  <a href="#hero" aria-label="Home"><img src="assets/juliancheung-logo.png" alt="Julian Cheung" class="nwm-logo"></a>
   <div class="nlinks">
-    <a href="#story" class="nbtn-secondary">Story</a>
-    <a href="#pixel" class="nbtn-secondary">Framework</a>
-    <a href="#ventures" class="nbtn-secondary">Work</a>
-    <a href="#faq" class="nbtn-secondary">FAQ</a>
-    <a href="bni-bio.html" class="nbtn-secondary">BNI Profile</a>
-    <a href="#finalcta" class="nbtn-primary">Message Me</a>
+    <a href="#ecosystem" class="nl">Ecosystem</a>
+    <a href="#method" class="nl">Method</a>
+    <a href="#projects" class="nl">Projects</a>
+    <a href="#ventures" class="nl">Ventures</a>
+    <a href="#journey" class="nl">Journey</a>
+    <a href="bni-bio.html" class="nl">BNI Profile</a>
+  </div>
+  <div class="nright">
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme">
+      <svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moonc"/></svg>
+    </button>
+    <a href="#contact" class="btn btn--primary btn--sm">Message Me</a>
   </div>
 </nav>
 
-<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<!-- ═══════════ HERO ═══════════ -->
 <section id="hero">
-  <div class="hbgl"></div><div class="hbgr"></div><div class="hgrid"></div>
-  <svg class="hring" viewBox="0 0 400 400" fill="none">
-    <circle class="r1" cx="200" cy="200" r="176" stroke="url(#hg1)" stroke-width="1" stroke-dasharray="2 10" stroke-linecap="round"/>
-    <circle class="r2" cx="200" cy="200" r="140" stroke="url(#hg2)" stroke-width="1" stroke-dasharray="1 14" stroke-linecap="round"/>
-    <circle cx="200" cy="200" r="104" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-    <defs>
-      <linearGradient id="hg1" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#F5C842"/><stop offset="1" stop-color="#00D4C8"/></linearGradient>
-      <linearGradient id="hg2" x1="400" y1="0" x2="0" y2="400"><stop offset="0" stop-color="#9B7FFF"/><stop offset="1" stop-color="#00D4C8"/></linearGradient>
-    </defs>
-  </svg>
-  <h1 class="hname">Julian Cheung Jun Yan</h1>
+  <div class="hgrid"></div>
+  <div class="hname" aria-hidden="true">Julian Cheung</div>
   <div class="hc">
     <div class="hey">Singapore · NUS Engineering · SME500 2026</div>
     <div class="horbit">
       <div class="orbit-ellipse"></div>
-      <div class="horbit-photo">
-        <img src="assets/hero-julian.png" alt="Julian Cheung Jun Yan" loading="eager" onerror="this.remove()">
-      </div>
-      <div class="horbit-sat" style="--d:0s"><div class="hs-face"><span class="hs-icon">📷</span><span class="hs-label">Photography</span></div></div>
-      <div class="horbit-sat" style="--d:-5.6s"><div class="hs-face"><span class="hs-icon">💻</span><span class="hs-label">Development</span></div></div>
-      <div class="horbit-sat" style="--d:-11.2s"><div class="hs-face"><span class="hs-icon">⚙️</span><span class="hs-label">Engineering</span></div></div>
-      <div class="horbit-sat" style="--d:-16.8s"><div class="hs-face"><span class="hs-icon">🎓</span><span class="hs-label">Teaching</span></div></div>
-      <div class="horbit-sat" style="--d:-22.4s"><div class="hs-face"><span class="hs-icon">🤝</span><span class="hs-label">Networking</span></div></div>
+      <div class="horbit-photo"><img src="assets/hero-julian.png" alt="Julian Cheung Jun Yan" loading="eager" onerror="this.remove()"></div>
+      <a class="horbit-sat" style="--d:0s" href="https://www.accurova.com" target="_blank" rel="noopener">
+        <span class="orb"><svg class="i"><use href="#i-camera"/></svg></span>
+        <span><span class="hs-label">Photography</span><span class="hs-go">accurova.com ↗</span></span>
+      </a>
+      <a class="horbit-sat" style="--d:-5.333s" href="https://thebooleanjulian.dev" target="_blank" rel="noopener">
+        <span class="orb"><svg class="i"><use href="#i-code"/></svg></span>
+        <span><span class="hs-label">Software</span><span class="hs-go">thebooleanjulian.dev ↗</span></span>
+      </a>
+      <a class="horbit-sat" style="--d:-10.667s" href="#education">
+        <span class="orb"><svg class="i"><use href="#i-cap"/></svg></span>
+        <span><span class="hs-label">Teaching</span><span class="hs-go">tutoring ↓</span></span>
+      </a>
+      <a class="horbit-sat mag" style="--d:-16s" href="#projects" data-filter="auto">
+        <span class="orb"><svg class="i"><use href="#i-chip"/></svg></span>
+        <span><span class="hs-label">AI &amp; Automation</span><span class="hs-go">projects ↓</span></span>
+      </a>
+      <a class="horbit-sat" style="--d:-21.333s" href="#projects" data-filter="play">
+        <span class="orb"><svg class="i"><use href="#i-pad"/></svg></span>
+        <span><span class="hs-label">Games</span><span class="hs-go">projects ↓</span></span>
+      </a>
+      <a class="horbit-sat" style="--d:-26.667s" href="bni-bio.html">
+        <span class="orb"><svg class="i"><use href="#i-net"/></svg></span>
+        <span><span class="hs-label">Networking</span><span class="hs-go">BNI profile →</span></span>
+      </a>
     </div>
-    <div class="hline"></div>
-    <div class="hroles">
-      <span class="st">I am a</span>
-      <span id="role-text">Photographer</span>
-      <span class="cur"></span>
-    </div>
-    <p class="htag">
-      <strong>Engineering precision. Creative vision. AI-powered innovation.</strong><br>
-      Helping businesses and individuals tell better stories — through a camera, a terminal, and a classroom.
-    </p>
+    <div class="hhint">Hover a planet · click to jump in</div>
+    <div class="hline signal"></div>
+    <h1 class="htitle">The Systems-Oriented Creator</h1>
+    <div class="hroles"><span>Julian Cheung Jun Yan ·</span> <span id="role-text">Photographer</span></div>
     <div class="hbtns">
-      <a href="https://www.accurova.com/contact/" class="btn-p" target="_blank">Message Me</a>
-      <a href="#ventures" class="btn-s">View My Work</a>
+      <a href="#contact" class="btn btn--primary">Message Me</a>
+      <a href="#projects" class="btn">See What I Build</a>
     </div>
   </div>
-  <div class="hscroll"><div class="sdot"></div><span>scroll</span></div>
 </section>
 
-<!-- ═══════════════════════════ CRED STRIP ═══════════════════════════ -->
-<div id="cred">
+<!-- ═══════════ CRED STRIP ═══════════ -->
+<div id="cred" aria-label="Highlights">
   <div class="mtrack">
-    <!-- duplicated for seamless loop -->
     <div class="ci"><span class="n">900+</span> Shoots Delivered</div>
     <div class="ci"><span class="n">5.0 ★</span> Google Rating</div>
-    <div class="ci"><span class="n">🏆</span> Singapore SME500 Award 2026</div>
-    <div class="ci"><span class="n">NUS</span> BEng Materials Science & Engineering</div>
-    <div class="ci"><span class="n">923</span> LinkedIn Connections</div>
+    <div class="ci"><span class="n">SME500</span> Singapore Award 2026</div>
+    <div class="ci"><span class="n">NUS</span> BEng Materials Science &amp; Engineering</div>
     <div class="ci"><span class="n">9+</span> Years in Photography</div>
+    <div class="ci"><span class="n">11</span> Projects in the Portfolio</div>
     <div class="ci"><span class="n">BNI</span> Crescendo Member</div>
     <div class="ci"><span class="n">Straits Times</span> Featured</div>
     <div class="ci"><span class="n">Lianhe Zaobao</span> Featured</div>
-    <div class="ci"><span class="n">Asia Business Show</span> 2024 Exhibitor</div>
-    <div class="ci"><span class="n">900+</span> Shoots Delivered</div>
-    <div class="ci"><span class="n">5.0 ★</span> Google Rating</div>
-    <div class="ci"><span class="n">🏆</span> Singapore SME500 Award 2026</div>
-    <div class="ci"><span class="n">NUS</span> BEng Materials Science & Engineering</div>
-    <div class="ci"><span class="n">923</span> LinkedIn Connections</div>
-    <div class="ci"><span class="n">9+</span> Years in Photography</div>
-    <div class="ci"><span class="n">BNI</span> Crescendo Member</div>
-    <div class="ci"><span class="n">Straits Times</span> Featured</div>
-    <div class="ci"><span class="n">Lianhe Zaobao</span> Featured</div>
-    <div class="ci"><span class="n">Asia Business Show</span> 2024 Exhibitor</div>
+    <div class="ci" aria-hidden="true"><span class="n">900+</span> Shoots Delivered</div>
+    <div class="ci" aria-hidden="true"><span class="n">5.0 ★</span> Google Rating</div>
+    <div class="ci" aria-hidden="true"><span class="n">SME500</span> Singapore Award 2026</div>
+    <div class="ci" aria-hidden="true"><span class="n">NUS</span> BEng Materials Science &amp; Engineering</div>
+    <div class="ci" aria-hidden="true"><span class="n">9+</span> Years in Photography</div>
+    <div class="ci" aria-hidden="true"><span class="n">11</span> Projects in the Portfolio</div>
+    <div class="ci" aria-hidden="true"><span class="n">BNI</span> Crescendo Member</div>
+    <div class="ci" aria-hidden="true"><span class="n">Straits Times</span> Featured</div>
+    <div class="ci" aria-hidden="true"><span class="n">Lianhe Zaobao</span> Featured</div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ STORY ═══════════════════════════ -->
-<section id="story">
-  <div class="sec fi">
-    <div class="slbl">The Origin</div>
-    <h2 class="stit">How Three Worlds<br>Became One</h2>
-    <div class="story-layout" style="margin-top:52px">
-      <div class="story-spine">
-        <div class="story-node">
-          <div class="s-dot photo">📸</div>
-          <div>
-            <div class="s-year">2017 → Present</div>
-            <div class="s-title">It started as a hobby.</div>
-            <div class="s-desc">Picked up a camera in 2017, long before it was a business. Photographing whatever was in front of me — friends, events, the night sky — just for the love of it.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot eng">⚙️</div>
-          <div>
-            <div class="s-year">NUS · Aug 2018 – Jun 2022</div>
-            <div class="s-title">Then engineering.</div>
-            <div class="s-desc">BEng in Materials Science &amp; Engineering at NUS College of Design and Engineering. Learnt to break complex systems into components and solve them with rigour.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot photo">🤝</div>
-          <div>
-            <div class="s-year">2021</div>
-            <div class="s-title">First paying client.</div>
-            <div class="s-desc">Still an undergrad when I shot my first commercial job in 2021 — for a client I'm still shooting for today, years before Accurova had a name.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot corp">💾</div>
-          <div>
-            <div class="s-year">Micron · Jul 2022 – Feb 2023</div>
-            <div class="s-title">Then a job in semiconductors — and a layoff.</div>
-            <div class="s-desc">Product Integration Engineer at Micron Technology. Eight months in, I was let go as part of a global workforce reduction.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot teach">📐</div>
-          <div>
-            <div class="s-year">Mar 2023 → Present</div>
-            <div class="s-title">The layoff became a pivot.</div>
-            <div class="s-desc">Started private tutoring in Science and Maths within weeks of leaving Micron. Engineering training turned out to be the best preparation for teaching from first principles.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot teach">📚</div>
-          <div>
-            <div class="s-year">Educare4u · Oct 2023 → Present</div>
-            <div class="s-title">Then a tutoring centre.</div>
-            <div class="s-desc">Joined Educare4u seven months later, adding centre-based tutoring alongside private students — and building AI-assisted lesson planning into both.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot photo">🏆</div>
-          <div>
-            <div class="s-year">Accurova · Mar 2024 → Present</div>
-            <div class="s-title">The hobby became a registered business.</div>
-            <div class="s-desc">Formally registered Accurova with ACRA in March 2024, giving a name and a studio to three years of commercial shoots already in motion — 900+ shoots and a Singapore SME500 Award since.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot code">⌨️</div>
-          <div>
-            <div class="s-year">Dec 2025 → Present</div>
-            <div class="s-title">Then automation, all at once.</div>
-            <div class="s-desc">An 11-month relationship ended in December 2025 and left a lot of sudden free time. I turned it into TheBooleanJulian: Telegram bots, AI pipelines, astrophotography engines, CI/CD systems — shipped in a matter of weeks.</div>
-          </div>
-        </div>
-        <div class="story-node">
-          <div class="s-dot teach">🤝</div>
-          <div>
-            <div class="s-year">BNI Crescendo · Mar 2026 → Present</div>
-            <div class="s-title">Then the network.</div>
-            <div class="s-desc">Joined BNI Crescendo as an active member and chapter photographer — turning years of showing up for others into a referral network that's real and reciprocal.</div>
-          </div>
+<!-- ═══════════ TWO HALVES ═══════════ -->
+<section id="halves">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">Who I Am</div>
+      <h2 class="stit">An Artist and an Engineer</h2>
+      <p class="ssub">Two instincts, one practice. Most of what I make uses both.</p>
+    </div>
+    <div class="halves">
+      <div class="half fi">
+        <h3><svg class="i"><use href="#i-brush"/></svg>The Artist</h3>
+        <p>Aesthetics, storytelling, the decisive moment.</p>
+        <div class="chips">
+          <span class="chip"><svg class="i"><use href="#i-camera"/></svg>Portraits</span>
+          <span class="chip"><svg class="i"><use href="#i-users"/></svg>Events</span>
+          <span class="chip"><svg class="i"><use href="#i-sparkle"/></svg>Cosplay</span>
+          <span class="chip"><svg class="i"><use href="#i-moonc"/></svg>Astrophotography</span>
+          <span class="chip"><svg class="i"><use href="#i-music"/></svg>Vocaloid &amp; Miku</span>
+          <span class="chip"><svg class="i"><use href="#i-pen"/></svg>Visual identity</span>
         </div>
       </div>
-      <div class="story-text">
-        <p>It started in 2017 as a hobby — a camera, no plan, just documenting whatever was in front of me. At the same time I was heading into NUS College of Design and Engineering to study Materials Science and Engineering, where I learned to break complex problems into their components and solve them with systematic rigour — the same way you'd approach a materials failure or a stress analysis.</p>
-        <p>Still an undergrad, I shot my first commercial job in 2021 — for a client I'm still shooting for today. The engineering mindset that got me through NUS turned out to be exactly what made me a <strong>precise photographer</strong> too — I think in light the way I used to think in load paths.</p>
-        <p>I graduated in June 2022 and joined Micron Technology as a Product Integration Engineer that July. Eight months in, I was laid off as part of a global workforce reduction — a hard reset I didn't choose.</p>
-        <div class="story-quote">
-          "The layoff didn't end anything. It forced the pivot I needed."
+      <div class="fuse fi">
+        <div class="fuse-ring"><span>Systems<br>Thinking</span></div>
+        <small>Turn a recurring problem into a reusable system</small>
+      </div>
+      <div class="half fi">
+        <h3><svg class="i"><use href="#i-gear"/></svg>The Engineer</h3>
+        <p>Systems, automation, things that hold up in real conditions.</p>
+        <div class="chips">
+          <span class="chip"><svg class="i"><use href="#i-code"/></svg>Python</span>
+          <span class="chip"><svg class="i"><use href="#i-chip"/></svg>AI agents</span>
+          <span class="chip"><svg class="i"><use href="#i-gear"/></svg>Automation</span>
+          <span class="chip"><svg class="i"><use href="#i-layers"/></svg>Web apps</span>
+          <span class="chip"><svg class="i"><use href="#i-pad"/></svg>Godot games</span>
+          <span class="chip"><svg class="i"><use href="#i-cube"/></svg>Minecraft automation</span>
+          <span class="chip"><svg class="i"><use href="#i-rocket"/></svg>Spaceflight</span>
         </div>
-        <p>By March 2023 I'd started private tutoring in Science and Maths. The ability to reverse-engineer complexity — to find the underlying structure of a hard topic and explain it from first principles — turned out to be exactly what tutoring required. Seven months later, in October 2023, I joined <strong>Educare4u</strong> to add centre-based teaching alongside my private students.</p>
-        <p>In March 2024, I formally registered <strong>Accurova</strong> with ACRA — giving a name and a studio to three years of commercial shoots already in motion. It's since delivered 900+ shoots and a Singapore SME500 Award in 2026.</p>
-        <p>Then in December 2025, an 11-month relationship ended, and I suddenly had a lot of time and a lot to process. I put it into code. The same workflow frustrations I'd felt as a creative and a tutor — repetitive edits, disorganised files, manual processes — were everywhere, and I started building tools to solve them: Telegram bots, AI-powered pipelines, RAW processing engines. <strong>TheBooleanJulian</strong> ramped up fast, born from shipping real things that real people use.</p>
-        <p>In March 2026, I joined <strong>BNI Crescendo</strong> as an active member and chapter photographer — the network side of a practice that's always run on real relationships.</p>
-        <p>Today, the three strands are <strong>one practice</strong>: precision, innovation, and the belief that craft without execution is just potential.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ DIFFERENTIATORS ═══════════════════════════ -->
-<section id="diff" style="background:var(--surface)">
-  <div class="sec fi">
-    <div class="slbl">What Makes Julian Different</div>
-    <h2 class="stit">The Unusual Combination</h2>
-    <p class="ssub">Most photographers can't code. Most developers can't teach. Most tutors don't run award-winning businesses. The intersection is where the value is.</p>
-    <div class="diff-grid">
-      <div class="diff-card fi">
-        <div class="diff-icon">⚙️</div>
-        <div class="diff-title">Technical Mindset</div>
-        <div class="diff-desc">An engineering degree doesn't just teach you to calculate — it teaches you to think in systems, spot failure modes early, and build things that hold up under real-world conditions.</div>
+<!-- ═══════════ ECOSYSTEM ═══════════ -->
+<section id="ecosystem" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Ecosystem</div>
+      <h2 class="stit">One Direction, Four Worlds</h2>
+      <p class="ssub">Separate ventures that share the same tools, skills and infrastructure.</p>
+    </div>
+    <div class="eco fi">
+      <div class="eco-ring"><span class="eco-ring-label">Shared infrastructure · automation · assets · marketing · ops</span></div>
+      <svg class="lines" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 6">
+          <line x1="450" y1="260" x2="140" y2="90"/><line x1="450" y1="260" x2="760" y2="90"/>
+          <line x1="450" y1="260" x2="140" y2="400"/><line x1="450" y1="260" x2="760" y2="400"/>
+        </g>
+      </svg>
+      <div class="hub"><img src="assets/juliancheung-logo.png" alt=""><span>Creative<br>direction</span></div>
+      <div class="node n1">
+        <div class="node-h"><span class="ic"><svg class="i"><use href="#i-camera"/></svg></span>Creative economy</div>
+        <div class="chips"><span class="tag">Accurova</span><span class="tag">Photobooth</span><span class="tag">Graphene</span></div>
       </div>
-      <div class="diff-card fi">
-        <div class="diff-icon">📸</div>
-        <div class="diff-title">Creative Execution</div>
-        <div class="diff-desc">9+ years and 900+ shoots across corporate events, cosplay, astrophotography, maternity, and product work. Not a generalist — a photographer who's genuinely mastered multiple disciplines.</div>
+      <div class="node n2">
+        <div class="node-h"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span>Education</div>
+        <div class="chips"><span class="tag">Educare4u</span><span class="tag">Upteach</span></div>
       </div>
-      <div class="diff-card fi">
-        <div class="diff-icon">🤖</div>
-        <div class="diff-title">AI-First Operator</div>
-        <div class="diff-desc">Early adopter across all three ventures: Aftershoot for photography post-processing, Claude API for bot development, AI-assisted lesson planning for tutoring. Automation isn't a buzzword — it's in production.</div>
+      <div class="node n3">
+        <div class="node-h"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span>Technology</div>
+        <div class="chips"><span class="tag">Cyborg Juliana</span><span class="tag">Bots</span><span class="tag">Web apps</span></div>
       </div>
-      <div class="diff-card fi">
-        <div class="diff-icon">🤝</div>
-        <div class="diff-title">Community Builder</div>
-        <div class="diff-desc">Active BNI Crescendo member and chapter photographer. NUS Astronomical Society Exco for 4 years. The network is real and reciprocal — not just a follower count.</div>
+      <div class="node n4">
+        <div class="node-h"><span class="ic"><svg class="i"><use href="#i-pad"/></svg></span>Creative IP</div>
+        <div class="chips"><span class="tag">Games</span><span class="tag">Music tools</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ PIXEL FRAMEWORK ═══════════════════════════ -->
-<section id="pixel" class="sec-bg" style="background:var(--deep)">
-  <div class="sec-in fi">
-    <div class="pixel-header">
-      <div class="slbl">The Master Framework</div>
-      <h2 class="stit">The PIXEL Framework</h2>
-      <p class="ssub" style="margin:0 auto;text-align:center;max-width:540px">The five principles that run through every shoot, every line of code, and every lesson — across all three ventures.</p>
+<!-- ═══════════ METHOD ═══════════ -->
+<section id="method">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">How I Solve Problems</div>
+      <h2 class="stit">Reliable Beats Ideal</h2>
+      <p class="ssub">The same five steps, whether it's a shoot, a codebase or a lesson plan.</p>
     </div>
-    <div class="pixel-grid">
-      <div class="pix fi">
-        <div class="pix-letter">P</div>
-        <div class="pix-word">Precision</div>
-        <div class="pix-desc">Engineering-trained attention to detail. Every shot composed, every system architected, every lesson structured with clear purpose.</div>
-      </div>
-      <div class="pix fi">
-        <div class="pix-letter">I</div>
-        <div class="pix-word">Innovation</div>
-        <div class="pix-desc">AI-first across all three domains. Tools that didn't exist before are built, deployed, and running in production today.</div>
-      </div>
-      <div class="pix fi">
-        <div class="pix-letter">X</div>
-        <div class="pix-word">eXecution</div>
-        <div class="pix-desc">Ideas without delivery are just potential. 900+ shoots. Bots in prod. Students with real results. Shipping is the proof.</div>
-      </div>
-      <div class="pix fi">
-        <div class="pix-letter">E</div>
-        <div class="pix-word">Empowerment</div>
-        <div class="pix-desc">Clients who own their visual brand. Students who gain genuine confidence. Communities that grow through shared knowledge.</div>
-      </div>
-      <div class="pix fi">
-        <div class="pix-letter">L</div>
-        <div class="pix-word">Leverage</div>
-        <div class="pix-desc">Every output built to compound. Automation that runs while you sleep. Photos that become evergreen marketing assets. Lessons that build on themselves.</div>
-      </div>
+    <div class="pipe">
+      <div class="step fi"><div class="step-ic"><svg class="i"><use href="#i-target"/></svg></div><div><div class="step-n">01</div><div class="step-t">Define</div><div class="step-d">What does success look like?</div></div></div>
+      <div class="step fi"><div class="step-ic"><svg class="i"><use href="#i-box"/></svg></div><div><div class="step-n">02</div><div class="step-t">Inventory</div><div class="step-d">Gear, skills, budget, infra.</div></div></div>
+      <div class="step fi"><div class="step-ic"><svg class="i"><use href="#i-alert"/></svg></div><div><div class="step-n">03</div><div class="step-t">Constrain</div><div class="step-d">What could stop it?</div></div></div>
+      <div class="step fi"><div class="step-ic"><svg class="i"><use href="#i-grid"/></svg></div><div><div class="step-n">04</div><div class="step-t">Design</div><div class="step-d">A system that works within limits.</div></div></div>
+      <div class="step fi"><div class="step-ic"><svg class="i"><use href="#i-check"/></svg></div><div><div class="step-n">05</div><div class="step-t">Build &amp; Test</div><div class="step-d">Make it real. Make it hold.</div></div></div>
     </div>
-    <div class="pixel-note">Each of the three ventures applies PIXEL through its own sub-framework: FRAME · LOGIC · SPARK</div>
+    <div class="case fi">
+      <div><small>Case file</small>ISS transit capture</div>
+      <div>Catch the station crossing, sharp</div>
+      <div>Nikon D850 · 70–300mm</div>
+      <div>RAW buffer · card write speed</div>
+      <div>Settings the kit can sustain</div>
+      <div>Reliable capture, not theoretical best</div>
+    </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Portfolio</div>
+      <h2 class="stit">Things I'm Building</h2>
+      <p class="ssub">Tools and systems that help people create, manage or experience something.</p>
+    </div>
+    <div class="filters fi" role="group" aria-label="Filter projects">
+      <button class="fbtn" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="fbtn" type="button" data-f="create" aria-pressed="false">Create</button>
+      <button class="fbtn" type="button" data-f="biz" aria-pressed="false">Business</button>
+      <button class="fbtn" type="button" data-f="auto" aria-pressed="false">Automate</button>
+      <button class="fbtn" type="button" data-f="play" aria-pressed="false">Play</button>
+    </div>
+    <div class="pgrid fi">
+      <a class="proj" data-cat="create biz" href="https://www.accurova.com" target="_blank" rel="noopener">
+        <svg class="i arr"><use href="#i-arrow"/></svg>
+        <div class="proj-ic"><svg class="i"><use href="#i-camera"/></svg></div>
+        <div class="proj-n">Accurova</div><div class="proj-d">Portrait, product and event photography.</div>
+        <div class="proj-f"><span class="tag live">Live</span><span class="tag">Photography</span></div>
+      </a>
+      <a class="proj" data-cat="create biz" href="https://graphene.accurova.com" target="_blank" rel="noopener">
+        <svg class="i arr"><use href="#i-arrow"/></svg>
+        <div class="proj-ic"><svg class="i"><use href="#i-layers"/></svg></div>
+        <div class="proj-n">Graphene</div><div class="proj-d">Layer-based design editor in the browser.</div>
+        <div class="proj-f"><span class="tag live">Live</span><span class="tag">Creative app</span></div>
+      </a>
+      <div class="proj" data-cat="create biz">
+        <div class="proj-ic"><svg class="i"><use href="#i-frame"/></svg></div>
+        <div class="proj-n">Photobooth</div><div class="proj-d">Digital souvenirs for visitors and events.</div>
+        <div class="proj-f"><span class="tag">Tourism tech</span></div>
+      </div>
+      <div class="proj" data-cat="create auto">
+        <div class="proj-ic"><svg class="i"><use href="#i-gauge"/></svg></div>
+        <div class="proj-n">LumaMeter</div><div class="proj-d">Light measurement for photographers.</div>
+        <div class="proj-f"><span class="tag">Photo · software</span></div>
+      </div>
+      <div class="proj" data-cat="auto">
+        <div class="proj-ic"><svg class="i"><use href="#i-chip"/></svg></div>
+        <div class="proj-n">Cyborg Juliana</div><div class="proj-d">AI-agent and automation infrastructure.</div>
+        <div class="proj-f"><span class="tag">AI · infra</span></div>
+      </div>
+      <div class="proj" data-cat="biz">
+        <div class="proj-ic"><svg class="i"><use href="#i-school"/></svg></div>
+        <div class="proj-n">Educare4u</div><div class="proj-d">Tutoring for international students.</div>
+        <div class="proj-f"><span class="tag">Education</span></div>
+      </div>
+      <div class="proj" data-cat="biz auto">
+        <div class="proj-ic"><svg class="i"><use href="#i-book"/></svg></div>
+        <div class="proj-n">Upteach</div><div class="proj-d">A platform for tutors.</div>
+        <div class="proj-f"><span class="tag">EdTech</span></div>
+      </div>
+      <div class="proj" data-cat="play">
+        <div class="proj-ic"><svg class="i"><use href="#i-rocket"/></svg></div>
+        <div class="proj-n">No Safe Orbit</div><div class="proj-d">Engineering-first hard sci-fi game.</div>
+        <div class="proj-f"><span class="tag">Godot</span></div>
+      </div>
+      <div class="proj" data-cat="play">
+        <div class="proj-ic"><svg class="i"><use href="#i-train"/></svg></div>
+        <div class="proj-n">StationMasta</div><div class="proj-d">Management simulation.</div>
+        <div class="proj-f"><span class="tag">Game</span></div>
+      </div>
+      <div class="proj" data-cat="play">
+        <div class="proj-ic"><svg class="i"><use href="#i-cup"/></svg></div>
+        <div class="proj-n">Lim Kopi Lah</div><div class="proj-d">Idle F&amp;B management game.</div>
+        <div class="proj-f"><span class="tag">Game</span></div>
+      </div>
+      <div class="proj" data-cat="play auto">
+        <div class="proj-ic"><svg class="i"><use href="#i-mic"/></svg></div>
+        <div class="proj-n">SeeYourVoice</div><div class="proj-d">See your voice mapped onto a keyboard.</div>
+        <div class="proj-f"><span class="tag live">Live</span><span class="tag">Music · voice</span></div>
+      </div>
+      <a class="proj" data-cat="auto create biz play" href="https://thebooleanjulian.dev" target="_blank" rel="noopener">
+        <svg class="i arr"><use href="#i-arrow"/></svg>
+        <div class="proj-ic"><svg class="i"><use href="#i-code"/></svg></div>
+        <div class="proj-n">And more…</div><div class="proj-d">Bots, pipelines and tools at TheBooleanJulian.</div>
+        <div class="proj-f"><span class="tag">thebooleanjulian.dev</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-<!-- ═══════════════════════════ VENTURES OVERVIEW ═══════════════════════════ -->
-<div id="ventures">
-  <div class="sec fi">
-    <div class="v-header">
+<!-- ═══════════ VENTURES ═══════════ -->
+<section id="ventures">
+  <div class="sec">
+    <div class="center fi">
       <div class="slbl">Three Ventures</div>
-      <h2 class="stit">One Vision.</h2>
-      <p class="ssub" style="margin:0 auto;text-align:center">Each rooted in a different discipline — all unified by the PIXEL framework and a commitment to craft over credentials.</p>
+      <h2 class="stit">Where the Work Ships</h2>
     </div>
-    <div class="v-grid">
-
-      <!-- ACCUROVA -->
-      <div class="vc photo fi">
-        <div class="v-icon">📸</div>
-        <div class="v-name">Accurova</div>
-        <div class="v-badge">Photography & Digital Media</div>
-        <p class="v-desc">Premium photography brand. 900+ shoots, 5.0 Google rating, Singapore SME500 Award 2026. Corporate events, cosplay, portraits, astrophotography — every shot built on accuracy and a genuine eye.</p>
-        <div class="pills">
-          <span class="pill">Nikon D850</span>
-          <span class="pill">AI Workflow</span>
-          <span class="pill">Events</span>
-          <span class="pill">Cosplay</span>
-          <span class="pill">Astro</span>
+    <div class="vgrid">
+      <div class="vc fi" id="photography">
+        <div class="vc-h"><div class="vc-ic"><svg class="i"><use href="#i-camera"/></svg></div><div><div class="vc-n">Accurova</div><div class="vc-k">Photography &amp; media</div></div></div>
+        <div class="stats">
+          <div class="stat"><b>900+</b><span>Shoots</span></div>
+          <div class="stat"><b>5.0★</b><span>Google rating</span></div>
+          <div class="stat"><b>9+</b><span>Years</span></div>
+          <div class="stat"><b>678k</b><span>Maps views</span></div>
         </div>
-        <div class="mfw">
-          <div class="mfw-label">Venture Framework</div>
-          <div class="mfw-name">📷 FRAME</div>
-          <div class="mfw-steps">
-            <span class="mfw-step">F·ind</span>
-            <span class="mfw-step">R·eal</span>
-            <span class="mfw-step">A·dapt</span>
-            <span class="mfw-step">M·oment</span>
-            <span class="mfw-step">E·levate</span>
-          </div>
-        </div>
+        <div class="media"><span class="tag"><svg class="i"><use href="#i-trophy"/></svg>SME500 2026</span><span class="tag">Straits Times</span><span class="tag">Lianhe Zaobao</span><span class="tag">Asia Business Show</span></div>
+        <div class="chips"><span class="chip">Portraits</span><span class="chip">Products</span><span class="chip">Events</span><span class="chip">Cosplay</span><span class="chip">Astro</span></div>
+        <a href="https://www.accurova.com" class="btn" target="_blank" rel="noopener">Visit Accurova <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
-
-      <!-- THEBOOLEANJULIAN -->
-      <div class="vc code fi">
-        <div class="v-icon">⌨️</div>
-        <div class="v-name">TheBooleanJulian</div>
-        <div class="v-badge">Software & Automation</div>
-        <p class="v-desc">Python-first developer building Telegram bots, AI pipelines, and automation tools. From AstroForge (RAW processing engine) to a full bot monitoring fleet — deployment is always GitHub → Zeabur.</p>
-        <div class="pills">
-          <span class="pill">Python</span>
-          <span class="pill">Telegram Bots</span>
-          <span class="pill">Claude API</span>
-          <span class="pill">FastAPI</span>
-          <span class="pill">Zeabur</span>
+      <div class="vc fi" id="software">
+        <div class="vc-h"><div class="vc-ic"><svg class="i"><use href="#i-code"/></svg></div><div><div class="vc-n">TheBooleanJulian</div><div class="vc-k">Software &amp; automation</div></div></div>
+        <div class="stats">
+          <div class="stat"><b>Python</b><span>First, always</span></div>
+          <div class="stat"><b>AI</b><span>Agents &amp; pipelines</span></div>
+          <div class="stat"><b>Bots</b><span>Telegram fleet</span></div>
+          <div class="stat"><b>Edge</b><span>Cloudflare Workers</span></div>
         </div>
-        <div class="mfw">
-          <div class="mfw-label">Venture Framework</div>
-          <div class="mfw-name">💻 LOGIC</div>
-          <div class="mfw-steps">
-            <span class="mfw-step">L·isten</span>
-            <span class="mfw-step">O·utline</span>
-            <span class="mfw-step">G·enerate</span>
-            <span class="mfw-step">I·terate</span>
-            <span class="mfw-step">C·onfigure</span>
-          </div>
-        </div>
+        <div class="chips"><span class="chip">Telegram bots</span><span class="chip">AI workflows</span><span class="chip">Web apps</span><span class="chip">Business automation</span></div>
+        <a href="https://thebooleanjulian.dev" class="btn" target="_blank" rel="noopener">Visit TheBooleanJulian <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
-
-      <!-- TUTORJULIAN -->
-      <div class="vc edu fi">
-        <div class="v-icon">📐</div>
-        <div class="v-name">Upteach GreatGrade</div>
-        <div class="v-badge">Private Tuition · Science & Maths</div>
-        <p class="v-desc">Private and centre-based tutoring for Primary and Secondary Science and Mathematics — under both the Upteach GreatGrade and Educare4u brands. AI-assisted lesson planning, adaptive teaching, real student outcomes.</p>
-        <div class="pills">
-          <span class="pill">P3–P6 Sci & Maths</span>
-          <span class="pill">O-Level Sciences</span>
-          <span class="pill">AI Lesson Plans</span>
-          <span class="pill">Private & Centre</span>
+      <div class="vc fi" id="education">
+        <div class="vc-h"><div class="vc-ic"><svg class="i"><use href="#i-cap"/></svg></div><div><div class="vc-n">Tutoring</div><div class="vc-k">Educare4u · Upteach</div></div></div>
+        <div class="stats">
+          <div class="stat"><b>Pri–Sec</b><span>Levels</span></div>
+          <div class="stat"><b>2023</b><span>Teaching since</span></div>
+          <div class="stat"><b>1:1</b><span>&amp; centre classes</span></div>
+          <div class="stat"><b>AI</b><span>Lesson planning</span></div>
         </div>
-        <div class="mfw">
-          <div class="mfw-label">Venture Framework</div>
-          <div class="mfw-name">✏️ SPARK</div>
-          <div class="mfw-steps">
-            <span class="mfw-step">S·implify</span>
-            <span class="mfw-step">P·ractice</span>
-            <span class="mfw-step">A·dapt</span>
-            <span class="mfw-step">R·einforce</span>
-            <span class="mfw-step">K·indle</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ ACCUROVA DEEP ═══════════════════════════ -->
-<section id="accurova" class="sec-bg" style="background:var(--deep)">
-  <div class="sec-in" style="padding-top:96px;padding-bottom:96px">
-    <div class="a-layout fi">
-      <div>
-        <div class="slbl">Accurova · FRAME Framework</div>
-        <h2 class="stit">Where Accuracy<br>Meets Innovation</h2>
-        <p style="font-size:16px;color:var(--t2);line-height:1.75;max-width:440px;margin-bottom:20px">Eight years. 900+ shoots. Every client treated as the most important one in the diary — because they are.</p>
-        <div class="award-b">🏆 Singapore SME500 Award 2026 · by ATC</div>
-        <div style="margin-top:14px;font-size:13px;color:var(--t2)">As featured in:</div>
-        <div class="media-s">
-          <span class="mtag">Straits Times</span>
-          <span class="mtag">Lianhe Zaobao</span>
-          <span class="mtag">Asia Business Show 2024</span>
-        </div>
-        <div class="astats">
-          <div class="sc"><div class="n">900+</div><div class="l">Shoots Delivered</div></div>
-          <div class="sc"><div class="n">5.0</div><div class="l">Google Rating</div></div>
-          <div class="sc"><div class="n">9+</div><div class="l">Years Experience</div></div>
-          <div class="sc"><div class="n">678k</div><div class="l">Google Maps Views</div></div>
-        </div>
-        <!-- FRAME Framework detail -->
-        <div style="margin-top:28px;font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:12px">FRAME — The Accurova Method</div>
-        <div class="frame-grid">
-          <div class="fg"><div class="fg-l">F</div><div class="fg-w">Find</div><div class="fg-d">Discover the story behind the shoot</div></div>
-          <div class="fg"><div class="fg-l">R</div><div class="fg-w">Real</div><div class="fg-d">Authentic, natural — never over-staged</div></div>
-          <div class="fg"><div class="fg-l">A</div><div class="fg-w">Adapt</div><div class="fg-d">Studio, outdoor, event, any condition</div></div>
-          <div class="fg"><div class="fg-l">M</div><div class="fg-w">Moment</div><div class="fg-d">Decisive, timed — never missed</div></div>
-          <div class="fg"><div class="fg-l">E</div><div class="fg-w">Elevate</div><div class="fg-d">AI-enhanced post-production &amp; delivery</div></div>
-        </div>
-      </div>
-      <div>
-        <div class="pgrid">
-          <div class="pc" data-label="Corporate"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 8h4l2-3h6l2 3h4v11H3z" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3"/></svg></div>
-          <div class="pc" data-label="Night"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z" stroke-linejoin="round"/></svg></div>
-          <div class="pc" data-label="Cosplay"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M4 9c2-3 5-4 8-4s6 1 8 4c-1 1.5-2 2-2 2s1 3-2 5c-1.5 1-2.5 1-4 1s-2.5 0-4-1c-3-2-2-5-2-5s-1-.5-2-2Z" stroke-linejoin="round"/></svg></div>
-          <div class="pc" data-label="Portrait"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.5 20c1-4.2 4-6.3 7.5-6.3S18.5 15.8 19.5 20" stroke-linecap="round"/></svg></div>
-          <div class="pc" data-label="Events"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v3.5M16 3v3.5" stroke-linecap="round"/></svg></div>
-          <div class="pc" data-label="Astrophotography"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M4 19 15 4l1.5 6.5L21 12 9 20z" stroke-linejoin="round"/><circle cx="16.7" cy="8.3" r="1"/></svg></div>
-        </div>
-        <div style="margin-top:28px;font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Specialisations</div>
-        <div class="svc-item"><div class="svc-n">01</div><div><div class="svc-t">Corporate & Event Photography</div><div class="svc-d">Conferences, product launches, brand activations, BNI events — the moments that matter for your business.</div></div></div>
-        <div class="svc-item"><div class="svc-n">02</div><div><div class="svc-t">Cosplay & Portrait Sessions</div><div class="svc-d">Dynamic angles, patient collaboration, and a genuine love for the craft — making your character live on camera.</div></div></div>
-        <div class="svc-item"><div class="svc-n">03</div><div><div class="svc-t">Astrophotography</div><div class="svc-d">Deep-sky imaging and nightscapes, powered by AstroForge — a custom Python RAW processing pipeline.</div></div></div>
-        <div class="svc-item"><div class="svc-n">04</div><div><div class="svc-t">Maternity & Lifestyle</div><div class="svc-d">Gentle, real, beautifully composed — capturing the moments you'll want to print and frame.</div></div></div>
-        <div style="margin-top:24px"><a href="https://www.accurova.com" class="btn-p" target="_blank">Visit Accurova →</a></div>
+        <div class="chips"><span class="chip">Maths</span><span class="chip">Science</span><span class="chip">English</span><span class="chip">AEIS</span><span class="chip">CAT4</span><span class="chip">O-Level Physics &amp; Chem</span></div>
+        <a href="#contact" class="btn">Ask About Lessons <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ TECH DEEP ═══════════════════════════ -->
-<section id="tech">
-  <div class="sec-in" style="padding-top:96px;padding-bottom:96px">
-    <div class="tech-layout fi">
-      <div>
-        <div class="slbl">TheBooleanJulian · LOGIC Framework</div>
-        <h2 class="stit">Building Things<br>That Actually Work</h2>
-        <p style="font-size:16px;color:var(--t2);line-height:1.75;max-width:440px;margin-bottom:32px">A Python-first developer identity forged through shipping real projects. Deployment pattern: <code style="font-family:var(--fm);color:var(--teal);font-size:14px">feature → dev → main → Zeabur</code>, automated end-to-end.</p>
-        <div class="tw">
-          <div class="tbar"><div class="td r"></div><div class="td y"></div><div class="td g"></div><span class="tt">julian@boolean ~ % python</span></div>
-          <div class="tbody">
-            <div><span class="tp">&gt;&gt;&gt; </span><span class="tk">import</span> <span class="tf">julian</span></div>
-            <div><span class="tp">&gt;&gt;&gt; </span><span class="tf">julian</span>.stack</div>
-            <div><span class="ts">['Python', 'FastAPI', 'Claude API', 'Zeabur', 'Docker']</span></div>
-            <div><span class="tp">&gt;&gt;&gt; </span><span class="tf">julian</span>.deploy_pattern</div>
-            <div><span class="ts">'feature → dev → main → autodeploy'</span></div>
-            <div><span class="tp">&gt;&gt;&gt; </span><span class="tf">julian</span>.philosophy</div>
-            <div><span class="ts">'Ship it. Iterate. Ship again.'</span></div>
-            <div><span class="tcm"># push to prod.</span></div>
-          </div>
-        </div>
-        <div style="margin-top:24px;font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:12px">LOGIC — The Dev Method</div>
-        <div class="logic-grid">
-          <div class="lg"><div class="lg-l">L</div><div class="lg-w">Listen</div><div class="lg-d">Understand the real problem, not the surface request</div></div>
-          <div class="lg"><div class="lg-l">O</div><div class="lg-w">Outline</div><div class="lg-d">design.md first — architect before coding</div></div>
-          <div class="lg"><div class="lg-l">G</div><div class="lg-w">Generate</div><div class="lg-d">Build in Python/FastAPI with Claude API</div></div>
-          <div class="lg"><div class="lg-l">I</div><div class="lg-w">Iterate</div><div class="lg-d">feature→dev→main, CI/CD tests every push</div></div>
-          <div class="lg"><div class="lg-l">C</div><div class="lg-w">Configure</div><div class="lg-d">Zeabur autodeploy, ENV managed, live in minutes</div></div>
-        </div>
-      </div>
-      <div>
-        <div style="font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:18px">Shipped Projects</div>
-        <div class="plist">
-          <div class="pcard"><div class="pc-h"><div class="pc-n">🔭 AstroForge</div><div class="pc-t">Python · FastAPI</div></div><div class="pc-d">7-stage RAW-to-JPG astrophotography processing pipeline. FastAPI backend, vanilla JS frontend, Docker on Zeabur.</div><div class="spills"><span class="sp">rawpy</span><span class="sp">Pillow</span><span class="sp">FastAPI</span><span class="sp">Docker</span></div></div>
-          <div class="pcard"><div class="pc-h"><div class="pc-n">🎙️ MeetingScribe</div><div class="pc-t">AI · CLI</div></div><div class="pc-d">Python CLI using faster-whisper + pyannote speaker diarization, with Claude-powered executive summaries.</div><div class="spills"><span class="sp">faster-whisper</span><span class="sp">pyannote</span><span class="sp">Claude API</span></div></div>
-          <div class="pcard"><div class="pc-h"><div class="pc-n">🤖 MonitoringMiku</div><div class="pc-t">Telegram · DevOps</div></div><div class="pc-d">Meta-bot monitoring the full bot fleet via Zeabur GraphQL + GitHub API with AI-powered log diagnosis.</div><div class="spills"><span class="sp">python-telegram-bot</span><span class="sp">GraphQL</span><span class="sp">GitHub API</span></div></div>
-          <div class="pcard"><div class="pc-h"><div class="pc-n">🃏 MiguQuest</div><div class="pc-t">Gamification</div></div><div class="pc-d">Gamified Miku-themed task manager Telegram bot with XP/streaks and Google Calendar integration.</div><div class="spills"><span class="sp">SQLite</span><span class="sp">APScheduler</span><span class="sp">Google Calendar API</span></div></div>
-          <div class="pcard"><div class="pc-h"><div class="pc-n">🐟 FishLens</div><div class="pc-wip">In Progress</div></div><div class="pc-d">Beginner-friendly Python computer vision project built to teach a coding student — making learning tactile and visual.</div><div class="spills"><span class="sp">Python</span><span class="sp">OpenCV</span><span class="sp">Claude Vision</span></div></div>
-        </div>
-        <div style="margin-top:24px"><a href="https://thebooleanjulian.dev" class="btn-p" target="_blank">Visit TheBooleanJulian →</a></div>
-      </div>
+<!-- ═══════════ JOURNEY ═══════════ -->
+<section id="journey" class="band">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Journey</div>
+      <h2 class="stit">From Hobby to Ecosystem</h2>
+    </div>
+    <div class="tl fi">
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-camera"/></svg></div><div class="tn-y">2017</div><div class="tn-t">Picks up a camera</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-gear"/></svg></div><div class="tn-y">2018</div><div class="tn-t">NUS Materials Science &amp; Engineering</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-briefcase"/></svg></div><div class="tn-y">2021</div><div class="tn-t">First paying client</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-chip"/></svg></div><div class="tn-y">2022</div><div class="tn-t">Engineer at Micron</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-cap"/></svg></div><div class="tn-y">2023</div><div class="tn-t">Tutoring, then Educare4u</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-star"/></svg></div><div class="tn-y">2024</div><div class="tn-t">Accurova registered</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-code"/></svg></div><div class="tn-y">2025</div><div class="tn-t">TheBooleanJulian ships</div></div>
+      <div class="tn"><div class="tn-dot"><svg class="i"><use href="#i-trophy"/></svg></div><div class="tn-y">2026</div><div class="tn-t">SME500 · BNI Crescendo</div></div>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ TUTOR SECTION ═══════════════════════════ -->
-<section id="tutor">
-  <div class="sec-in" style="padding-top:96px;padding-bottom:96px">
-    <div class="tutor-layout fi">
-      <div>
-        <div class="slbl">Upteach GreatGrade · SPARK Framework</div>
-        <h2 class="stit">Teaching from<br>First Principles</h2>
-        <p style="font-size:16px;color:var(--t2);line-height:1.75;max-width:440px;margin-bottom:28px">The clearest explanations come from people who've had to reverse-engineer hard things themselves. Engineering training turned out to be the best preparation for teaching Physics, Chemistry and Maths.</p>
-        <div style="font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:12px">SPARK — The Teaching Method</div>
-        <div class="spark-grid">
-          <div class="sg"><div class="sg-l">S</div><div class="sg-w">Simplify</div><div class="sg-d">Break complex concepts into clear fundamentals</div></div>
-          <div class="sg"><div class="sg-l">P</div><div class="sg-w">Practice</div><div class="sg-d">Targeted exercises, past-year papers, real exam prep</div></div>
-          <div class="sg"><div class="sg-l">A</div><div class="sg-w">Adapt</div><div class="sg-d">AI-assisted lesson plans tailored to each student's gaps</div></div>
-          <div class="sg"><div class="sg-l">R</div><div class="sg-w">Reinforce</div><div class="sg-d">Systematic review cycles — not just one-pass teaching</div></div>
-          <div class="sg"><div class="sg-l">K</div><div class="sg-w">Kindle</div><div class="sg-d">Build genuine curiosity and confidence beyond exam scores</div></div>
-        </div>
-      </div>
-      <div>
-        <div style="font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);margin-bottom:20px">Two Tutoring Brands</div>
-        <div class="tutor-brands">
-          <div class="tbrand private">
-            <div class="tb-head">
-              <div class="tb-icon">✏️</div>
-              <div>
-                <div class="tb-name">Upteach GreatGrade</div>
-                <div class="tb-type">Private Tuition · 1-on-1</div>
-              </div>
-            </div>
-            <div class="tb-desc">Fully personalised, home-based sessions. Flexible scheduling, curriculum tailored to each student's school and syllabus. The most direct version of the SPARK method.</div>
-            <div class="tb-pills pills">
-              <span class="pill">P3–P6 Science</span>
-              <span class="pill">P3–P6 Maths</span>
-              <span class="pill">O-Level Physics</span>
-              <span class="pill">O-Level Chemistry</span>
-              <span class="pill">Flexible Scheduling</span>
-            </div>
-          </div>
-          <div class="tbrand centre">
-            <div class="tb-head">
-              <div class="tb-icon">🏫</div>
-              <div>
-                <div class="tb-name">Educare4u</div>
-                <div class="tb-type">Tuition Centre · Est. 2002</div>
-              </div>
-            </div>
-            <div class="tb-desc">Tutor at Educare4u Pte Ltd — an award-winning Singapore education management company supporting international students. Structured curriculum with guardianship and school application support.</div>
-            <div class="tb-pills pills">
-              <span class="pill">International Students</span>
-              <span class="pill">AEIS Preparation</span>
-              <span class="pill">Structured Curriculum</span>
-              <span class="pill">AI-Assisted Planning</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- ═══════════ ROAD AHEAD ═══════════ -->
+<section id="ahead">
+  <div class="sec">
+    <div class="center fi">
+      <div class="slbl">The Road Ahead</div>
+      <h2 class="stit">Building Accurova to Last</h2>
+      <p class="ssub">From taking every photo myself to running a studio that runs well.</p>
+    </div>
+    <div class="road">
+      <div class="stage fi" style="--p:25"><div class="stage-n">STAGE 01</div><div class="stage-ic"><svg class="i"><use href="#i-chart"/></svg></div><div class="stage-t">Establish</div><ul><li>Consistent bookings</li><li>Stronger marketing</li><li>Standard delivery</li></ul></div>
+      <div class="stage fi" style="--p:50"><div class="stage-n">STAGE 02</div><div class="stage-ic"><svg class="i"><use href="#i-school"/></svg></div><div class="stage-t">Studio</div><ul><li>A dedicated space</li><li>Studio rental</li><li>Repeatable post-production</li></ul></div>
+      <div class="stage fi" style="--p:75"><div class="stage-n">STAGE 03</div><div class="stage-ic"><svg class="i"><use href="#i-users"/></svg></div><div class="stage-t">Team</div><ul><li>A small crew</li><li>Shared marketing &amp; admin</li><li>Shared editing</li></ul></div>
+      <div class="stage fi" style="--p:100"><div class="stage-n">STAGE 04</div><div class="stage-ic"><svg class="i"><use href="#i-compass"/></svg></div><div class="stage-t">Direct</div><ul><li>Lead the vision</li><li>Build new products</li><li>More creative work</li></ul></div>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ COMMUNITY ═══════════════════════════ -->
-<section id="community" style="background:var(--surface)">
-  <div class="sec fi">
-    <div class="slbl">Community & Roots</div>
-    <h2 class="stit">The Network Is Real</h2>
-    <p class="ssub">Not follower counts. Actual relationships built over years of showing up.</p>
-    <div class="com-grid">
-      <div class="com-card fi">
-        <div class="com-icon">🤝</div>
-        <div class="com-title">BNI Crescendo Chapter</div>
-        <div class="com-desc">Joined in March 2026 as an active member and official chapter photographer of one of Singapore's largest and longest-standing BNI chapters — 17+ years old, 50+ business owners, multiple national chapter awards.</div>
-        <div class="bni-b">📸 Chapter Photographer & Active Referral Member</div>
-        <div class="eitems">
-          <div class="eitem">Member since March 2026</div>
-          <div class="eitem">Chapter of the Year — 2015, 2016, 2017 (3 consecutive years)</div>
-          <div class="eitem">Titanium Chapter Award — 2018</div>
-          <div class="eitem">Built and maintains the chapter's photo archive</div>
-        </div>
-        <div style="margin-top:18px"><a href="bni-bio.html" class="btn-s" style="padding:10px 20px;font-size:13px">View BNI Biography Sheet →</a></div>
-      </div>
-      <div class="com-card fi">
-        <div class="com-icon">🎓</div>
-        <div class="com-title">NUS Engineering</div>
-        <div class="com-desc">BEng in Materials Science & Engineering, NUS College of Design and Engineering. 4 years of deep involvement in student societies from astronomy to robotics to photography.</div>
-        <div class="eitems">
-          <div class="eitem">NUS Astronomical Society · Exco: Astronomy Head / Ops Head (2018–2022)</div>
-          <div class="eitem">NUS Formula SAE Electric Team · 2.5-year project member</div>
-          <div class="eitem">NUS Photographic Society · captureRVRC event photographer</div>
-          <div class="eitem">AstroChallenge co-organiser (200+ secondary/JC participants)</div>
-          <div class="eitem">NUS Toastmasters · Japanese Studies Society</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
-<section id="testimonials">
-  <div class="sec fi">
-    <div style="text-align:center;margin-bottom:52px">
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials" class="band">
+  <div class="sec">
+    <div class="center fi">
       <div class="slbl">What Clients Say</div>
-      <h2 class="stit">Trusted By Many</h2>
+      <h2 class="stit">Trusted by Many</h2>
     </div>
     <div class="tgrid">
-      <div class="tc"><div class="tst">★★★★★</div><div class="tq">Julian is a long-time photographer of mine, and a friend. Even with his affordable rates, he constantly upgrades his equipment and researches advanced techniques. His dedication to clients has been steadfast. Highly recommended.</div><div class="tfoot"><div class="tav c1">WQ</div><div><div class="tp2">Wah Qi Le</div><div class="tr">Wahsoshiok</div></div></div></div>
-      <div class="tc"><div class="tst">★★★★★</div><div class="tq">Fantastic dynamic and well-timed photographs that really bring out the essence of the character I'm cosplaying. Very helpful and patient — especially since I am shy and inexperienced behind the camera.</div><div class="tfoot"><div class="tav c2">ZY</div><div><div class="tp2">ZY</div><div class="tr">Cosplayer</div></div></div></div>
-      <div class="tc"><div class="tst">★★★★★</div><div class="tq">Julian was a great photographer to work with. His passion and professionalism can be seen in the quality photos he took. My associates and I will continue to engage his services in the future.</div><div class="tfoot"><div class="tav c3">AQ</div><div><div class="tp2">Abdul Qayyum</div><div class="tr">NUS Political Association</div></div></div></div>
-      <div class="tc"><div class="tst">★★★★★</div><div class="tq">Great communication, super easy to work with. Takes the cosplayer's opinion into consideration when planning. Perhaps because he does tutoring — very good at explaining things too!</div><div class="tfoot"><div class="tav c1">BB</div><div><div class="tp2">Babbit</div><div class="tr">Cosplayer</div></div></div></div>
-      <div class="tc"><div class="tst">★★★★★</div><div class="tq">Although not familiar with beauty events, he was very proactive and quick in learning. Meticulous, responsible, and clearly passionate. Would definitely engage again.</div><div class="tfoot"><div class="tav c2">XJ</div><div><div class="tp2">Xie Jingyi</div><div class="tr">BREAVACO</div></div></div></div>
-      <div class="tc"><div class="tst">★★★★★</div><div class="tq">The photos turned out so beautiful we want to print and frame them. You have been really sweet, kind and patient throughout. Thank you for all your efforts!</div><div class="tfoot"><div class="tav c3">N</div><div><div class="tp2">Nilima</div><div class="tr">Maternity Client</div></div></div></div>
+      <div class="tc fi"><div class="tst" aria-label="5 stars">★★★★★</div><div class="tq">“Even with his affordable rates, he constantly upgrades his equipment and researches advanced techniques. Highly recommended.”</div><div class="tfoot"><div class="tav">WQ</div><div><div class="tp2">Wah Qi Le</div><div class="tr">Wahsoshiok</div></div></div></div>
+      <div class="tc fi"><div class="tst" aria-label="5 stars">★★★★★</div><div class="tq">“Great communication, super easy to work with. Perhaps because he does tutoring — very good at explaining things too!”</div><div class="tfoot"><div class="tav">BB</div><div><div class="tp2">Babbit</div><div class="tr">Cosplayer</div></div></div></div>
+      <div class="tc fi"><div class="tst" aria-label="5 stars">★★★★★</div><div class="tq">“The photos turned out so beautiful we want to print and frame them.”</div><div class="tfoot"><div class="tav">N</div><div><div class="tp2">Nilima</div><div class="tr">Maternity client</div></div></div></div>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ FAQ ═══════════════════════════ -->
-<section id="faq" class="sec-bg" style="background:var(--deep)">
-  <div class="sec-in" style="padding-top:96px;padding-bottom:96px">
-    <div class="slbl fi">Common Questions</div>
-    <h2 class="stit fi">FAQ</h2>
-    <div class="faq-list fi">
-      <details class="faq-item">
-        <summary class="faq-q">What types of photography do you specialise in?<span class="faq-icon"></span></summary>
-        <div class="faq-a">Corporate events, cosplay and character portraits, astrophotography, maternity, lifestyle, and product shoots. Each discipline applies the same FRAME method — but the technical approach is calibrated to the specific shoot type. If you're unsure whether your shoot fits, just ask.</div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Do you travel for shoots?<span class="faq-icon"></span></summary>
-        <div class="faq-a">Yes, within Singapore without any surcharge. For shoots outside Singapore (including Malaysia and the region), travel and accommodation costs are discussed upfront and factored into the quote. The NUS Astronomical Society astro trips to Tioman and Langkawi confirmed that the camera goes wherever the shot requires.</div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How quickly are photos delivered?<span class="faq-icon"></span></summary>
-        <div class="faq-a">Standard delivery is within 7–14 days of the shoot, depending on the volume of selects. Priority delivery (faster turnaround) is available on the Premium and Full-Day packages. Every client receives all raw selects to review before final edits are confirmed.</div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Can you help with AI workflow integration or automation for my business?<span class="faq-icon"></span></summary>
-        <div class="faq-a">Yes, through TheBooleanJulian. This covers Telegram bot development, AI pipeline integration using the Claude API, workflow automation, and Python scripting. If you have a repetitive process eating your team's time, there's almost always a way to automate it. Reach out via LinkedIn to discuss.</div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">What levels and subjects do you tutor?<span class="faq-icon"></span></summary>
-        <div class="faq-a">Primary 3 to Primary 6 Mathematics and Science, and Secondary level Physics and Chemistry (O-Level syllabus). Available both privately (Upteach GreatGrade — 1-on-1, flexible location) and through Educare4u tuition centre. If you're unsure whether your child's level is a fit, a diagnostic session can be arranged first.</div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How do I book a session or get a quote?<span class="faq-icon"></span></summary>
-        <div class="faq-a">For photography: visit accurova.com/contact or message via Instagram @accurova. For tutoring: reach out via LinkedIn or the contact links below. For development work: connect on LinkedIn with a brief description of the project. Response time is typically within 24 hours on weekdays.</div>
-      </details>
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="sec center">
+    <div class="fi">
+      <div class="slbl">Say Hello</div>
+      <h2 class="stit">Let's Build Something<br>That Works</h2>
+      <p class="ssub">Photos that communicate, systems that scale, or lessons that finally click.</p>
+      <div class="hbtns">
+        <a href="https://www.accurova.com/contact/" class="btn btn--primary" target="_blank" rel="noopener">Book a Discovery Call</a>
+        <a href="https://www.accurova.com" class="btn" target="_blank" rel="noopener">View Portfolio</a>
+      </div>
+    </div>
+    <div class="cgrid fi">
+      <a class="cl" href="https://www.accurova.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-camera"/></svg><b>Accurova</b><small>accurova.com</small></a>
+      <a class="cl" href="https://thebooleanjulian.dev" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><b>TheBooleanJulian</b><small>thebooleanjulian.dev</small></a>
+      <a class="cl" href="https://sg.linkedin.com/in/juliancheungjunyan" target="_blank" rel="noopener"><svg class="i"><use href="#i-briefcase"/></svg><b>LinkedIn</b><small>juliancheungjunyan</small></a>
+      <a class="cl" href="bni-bio.html"><svg class="i"><use href="#i-net"/></svg><b>BNI Profile</b><small>Crescendo chapter</small></a>
+      <a class="cl" href="https://www.instagram.com/accurova/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg><b>Instagram</b><small>@accurova</small></a>
+      <a class="cl" href="https://www.instagram.com/cyan39miku" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg><b>Personal</b><small>@cyan39miku</small></a>
+      <a class="cl" href="https://t.me/accurova" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg><b>Telegram</b><small>t.me/accurova</small></a>
+      <a class="cl" href="https://accurova.medium.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen"/></svg><b>Medium</b><small>accurova.medium.com</small></a>
     </div>
   </div>
 </section>
 
-<div class="sdiv"></div>
-
-<!-- ═══════════════════════════ FINAL CTA ═══════════════════════════ -->
-<section id="finalcta">
-  <div class="cta-inner fi">
-    <div class="slbl" style="text-align:center">Ready to Elevate Your Brand?</div>
-    <h2 class="cta-title">Let's create something<br>that actually works.</h2>
-    <p class="cta-sub">Whether you need visuals that communicate, systems that scale, or a student who finally clicks — the conversation starts here.</p>
-    <div class="cta-btns">
-      <a href="https://www.accurova.com/contact/" class="btn-p" target="_blank">Book a Discovery Call</a>
-      <a href="https://www.accurova.com" class="btn-s" target="_blank">View Portfolio</a>
-    </div>
-    <div class="clinks">
-      <a href="https://www.accurova.com" class="clc" target="_blank"><div class="clc-l"><div class="clc-ico">📸</div><div><div class="clc-lb">Accurova Photography</div><div class="clc-h">accurova.com</div></div></div><div class="clc-arr">→</div></a>
-      <a href="https://thebooleanjulian.dev" class="clc" target="_blank"><div class="clc-l"><div class="clc-ico">⌨️</div><div><div class="clc-lb">TheBooleanJulian</div><div class="clc-h">thebooleanjulian.dev</div></div></div><div class="clc-arr">→</div></a>
-      <a href="https://sg.linkedin.com/in/juliancheungjunyan" class="clc" target="_blank"><div class="clc-l"><div class="clc-ico">💼</div><div><div class="clc-lb">LinkedIn</div><div class="clc-h">Julian Cheung Jun Yan · 923 connections</div></div></div><div class="clc-arr">→</div></a>
-      <a href="https://www.instagram.com/accurova/" class="clc" target="_blank"><div class="clc-l"><div class="clc-ico">📷</div><div><div class="clc-lb">Instagram · Accurova</div><div class="clc-h">@accurova</div></div></div><div class="clc-arr">→</div></a>
-      <a href="https://www.instagram.com/cyan39miku" class="clc" target="_blank"><div class="clc-l"><div class="clc-ico">💙</div><div><div class="clc-lb">Instagram · Personal</div><div class="clc-h">@cyan39miku</div></div></div><div class="clc-arr">→</div></a>
-      <a href="bni-bio.html" class="clc"><div class="clc-l"><div class="clc-ico">🤝</div><div><div class="clc-lb">BNI Biography Sheet</div><div class="clc-h">Crescendo Chapter referral profile</div></div></div><div class="clc-arr">→</div></a>
-      <a href="https://t.me/accurova" class="clc" target="_blank"><div class="clc-l"><div class="clc-ico">✈️</div><div><div class="clc-lb">Telegram Community</div><div class="clc-h">t.me/accurova</div></div></div><div class="clc-arr">→</div></a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
 <footer>
   <div class="f-name">Julian Cheung Jun Yan</div>
-  <div class="f-copy">© 2026 · Precision · Innovation · eXecution · Empowerment · Leverage</div>
+  <div class="f-copy">© 2026 · The Systems-Oriented Creator</div>
   <div class="f-links">
-    <a href="https://www.accurova.com" target="_blank">Accurova</a>
-    <a href="https://thebooleanjulian.dev" target="_blank">TheBooleanJulian</a>
-    <a href="https://sg.linkedin.com/in/juliancheungjunyan" target="_blank">LinkedIn</a>
-    <a href="https://accurova.medium.com" target="_blank">Medium</a>
+    <a href="https://www.accurova.com" target="_blank" rel="noopener">Accurova</a>
+    <a href="https://thebooleanjulian.dev" target="_blank" rel="noopener">TheBooleanJulian</a>
+    <a href="https://sg.linkedin.com/in/juliancheungjunyan" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </footer>
 
 <script>
-// ── Role cycler
-const roles = ['Photographer','Developer','Educator','Solopreneur','Bot Builder','Astrophotographer','Brand Storyteller'];
-let i = 0;
-const el = document.getElementById('role-text');
-function cycle() {
-  el.style.opacity = '0';
-  setTimeout(() => { i = (i+1) % roles.length; el.textContent = roles[i]; el.style.opacity = '1'; }, 350);
-}
-setInterval(cycle, 2600);
+// Theme toggle (dark default; remembers the visitor's choice)
+const root = document.documentElement;
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const next = current === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
 
-// ── Scroll fade-in
+// Role cycler
+const roles = ['Photographer', 'Developer', 'Educator', 'Systems builder', 'Astrophotographer', 'Game maker'];
+const roleEl = document.getElementById('role-text');
+let ri = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    roleEl.style.opacity = '0';
+    setTimeout(() => { ri = (ri + 1) % roles.length; roleEl.textContent = roles[ri]; roleEl.style.opacity = '1'; }, 250);
+  }, 2600);
+}
+
+// Project filter
+const fbtns = document.querySelectorAll('.fbtn');
+const projs = document.querySelectorAll('.proj');
+function applyFilter(f) {
+  fbtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+  projs.forEach(p => { p.hidden = f !== 'all' && !p.dataset.cat.split(' ').includes(f); });
+}
+fbtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.f)));
+// Hero planets that point at the portfolio pre-select a filter
+document.querySelectorAll('.horbit-sat[data-filter]').forEach(a => a.addEventListener('click', () => applyFilter(a.dataset.filter)));
+
+// Scroll fade-in
 const obs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const sibs = Array.from(entry.target.parentElement.querySelectorAll('.fi'));
-      const idx = sibs.indexOf(entry.target);
-      setTimeout(() => entry.target.classList.add('vis'), idx * 90);
-      obs.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) return;
+    const sibs = Array.from(entry.target.parentElement.querySelectorAll(':scope > .fi'));
+    setTimeout(() => entry.target.classList.add('vis'), Math.max(0, sibs.indexOf(entry.target)) * 80);
+    obs.unobserve(entry.target);
   });
-}, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.fi').forEach(el => obs.observe(el));
 </script>
 </body>
