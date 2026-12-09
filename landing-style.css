@@ -58,6 +58,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 /* ── Nav ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .nwm-logo{height:36px;width:auto;display:block}
+/* Transparent logo: white lettering in dark mode, ink lettering in light mode */
+.logo-light{display:none}
+:root[data-theme="light"] .logo-dark{display:none}
+:root[data-theme="light"] .logo-light{display:block}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .logo-dark{display:none}:root:not([data-theme="dark"]) .logo-light{display:block}}
 .nlinks{display:flex;align-items:center;gap:4px}
 .nlinks a.nl{padding:8px 12px;border-radius:var(--radius-md);font:600 12px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);transition:color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
 .nlinks a.nl:hover{color:var(--cyan-ink);background:var(--cyan-tint)}
