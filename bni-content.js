@@ -41,7 +41,7 @@ window.BNI = {
     telegram: 'https://t.me/accurova',
     instagram: 'https://www.instagram.com/accurova/',
     email: '',      // TODO: business email (mailto:...)
-    whatsapp: ''    // TODO: business WhatsApp link (https://wa.me/...)
+    whatsapp: 'https://wa.me/6598566543' // Accurova business WhatsApp; links add a prefilled message saying where they were clicked
   },
 
   // Last 10 customers. Real, recent jobs only; industry + role is enough when
