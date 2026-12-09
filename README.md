@@ -54,7 +54,9 @@ juliancheung-landing/
 |-- bni-bio-style.css       # Styles for the BNI subpage
 |-- template-landing.php    # WordPress page template
 `-- assets/                 # Logo, hero photo, and other static images
-    |-- juliancheung-logo.png
+    |-- juliancheung-logo.png        # original on black (favicon, README)
+    |-- juliancheung-logo-dark.png   # transparent, white lettering (dark mode)
+    |-- juliancheung-logo-light.png  # transparent, ink lettering (light mode, BNI page)
     `-- hero-julian.png
 ```
 
@@ -80,6 +82,7 @@ juliancheung-landing/
 
 Versioned loosely as `major.minor` — major for structural/licensing changes, minor for content or feature additions.
 
+- **v2.2 — 2026-12-09** — Transparent logo variants: the nav and ecosystem hub swap between white-lettered (dark) and ink-lettered (light) versions, and the BNI page uses the light one, so the black square is gone
 - **v2.1 — 2026-12-09** — Synced the WordPress template (`template-landing.php` + `landing-style.css`) with the v2.0 page; all content is editable in the PHP content block at the top, and the theme needs `assets/hero-julian.png` and `assets/juliancheung-logo.png`
 - **v2.0 — 2026-12-09** — Rebuilt the page around Julian's personal profile: a more visual, less wordy layout (ecosystem, method, filterable portfolio, journey, roadmap), clickable glowing hero planets that pulse on hover, and a move to the Julian Unified UI design system with light mode. The PIXEL/FRAME/LOGIC/SPARK framework sections and the FAQ were removed
 - **v1.5 — 2026-08-09** — Corrected the origin story timeline with verified career dates (Micron, Educare4u, Accurova's ACRA registration, TheBooleanJulian's ramp-up, BNI Crescendo), and added the branded logo mark to the nav, favicon, and BNI subpage header
