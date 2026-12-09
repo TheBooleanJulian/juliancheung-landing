@@ -49,7 +49,7 @@ _Full-page screenshots coming soon — the images above are the site's actual lo
 ```
 juliancheung-landing/
 |-- index.html              # Main landing page (single-page site)
-|-- landing-style.css       # Companion stylesheet for the landing page
+|-- landing-style.css       # Stylesheet for template-landing.php (mirrors index.html's inline styles)
 |-- bni-bio.html            # BNI biography subpage
 |-- bni-bio-style.css       # Styles for the BNI subpage
 |-- template-landing.php    # WordPress page template
@@ -80,7 +80,8 @@ juliancheung-landing/
 
 Versioned loosely as `major.minor` — major for structural/licensing changes, minor for content or feature additions.
 
-- **v2.0 — 2026-12-09** — Rebuilt the page around Julian's personal profile: a more visual, less wordy layout (ecosystem, method, filterable portfolio, journey, roadmap), clickable glowing hero planets that pulse on hover, and a move to the Julian Unified UI design system with light mode. The PIXEL/FRAME/LOGIC/SPARK framework sections and the FAQ were removed. `template-landing.php` still has the old content
+- **v2.1 — 2026-12-09** — Synced the WordPress template (`template-landing.php` + `landing-style.css`) with the v2.0 page; all content is editable in the PHP content block at the top, and the theme needs `assets/hero-julian.png` and `assets/juliancheung-logo.png`
+- **v2.0 — 2026-12-09** — Rebuilt the page around Julian's personal profile: a more visual, less wordy layout (ecosystem, method, filterable portfolio, journey, roadmap), clickable glowing hero planets that pulse on hover, and a move to the Julian Unified UI design system with light mode. The PIXEL/FRAME/LOGIC/SPARK framework sections and the FAQ were removed
 - **v1.5 — 2026-08-09** — Corrected the origin story timeline with verified career dates (Micron, Educare4u, Accurova's ACRA registration, TheBooleanJulian's ramp-up, BNI Crescendo), and added the branded logo mark to the nav, favicon, and BNI subpage header
 - **v1.4 — 2026-07-31** — Added an animated Saturn-ring-style photo orbit to the hero with per-focus icon/label satellites, moved the name to a single-line heading with an oversized faded wordmark behind the orbit, and fixed centering/spacing issues that came with it
 - **v1.3 — 2026-07-31** — Switched to a dual AGPLv3 / commercial license
