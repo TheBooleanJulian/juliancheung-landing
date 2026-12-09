@@ -26,7 +26,7 @@ A polished personal landing page for Julian Cheung Jun Yan that brings together 
 - Visual, low-text sections: artist/engineer split, ecosystem constellation, five-step method with a case file, filterable project portfolio, venture stat cards, journey timeline, Accurova roadmap, testimonials and contact tiles
 - Julian Unified UI design system (cyan/magenta tokens, Chakra Petch / IBM Plex Sans / JetBrains Mono) with dark default and a remembered light-mode toggle
 - Clear top navigation with button-style CTAs, including a dedicated BNI profile link
-- BNI biography subpage for referral and networking context
+- Two BNI 1-to-1 pages in a shared red/white BNI theme: a **Business Profile** (`/bni-bio`, sent before the meeting: background, career timeline, GAINS, contact spheres, last-10-customers worksheet) and a **Business Discussion** guide (`/bni-121-discussion`, used during it: services with Accurova photos, USPs, customers and partners, referral cues, copyable intro scripts, priorities, objections). Both have a sticky section nav, back-to-top and a print layout
 - Branded logo mark used consistently across the main nav, favicon, and BNI subpage header
 - WordPress-compatible PHP template for drop-in use as a page template
 - Standalone static HTML version for zero-dependency hosting
@@ -50,20 +50,25 @@ _Full-page screenshots coming soon — the images above are the site's actual lo
 juliancheung-landing/
 |-- index.html              # Main landing page (single-page site)
 |-- landing-style.css       # Stylesheet for template-landing.php (mirrors index.html's inline styles)
-|-- bni-bio.html            # BNI biography subpage
-|-- bni-bio-style.css       # Styles for the BNI subpage
+|-- bni-bio.html            # BNI Business Profile (/bni-bio)
+|-- bni-121-discussion.html # BNI 1-to-1 Business Discussion (/bni-121-discussion)
+|-- bni-content.js          # BNI facts, pricing, contact links, last-10-customers rows (edit here)
+|-- bni.css / bni.js        # Shared BNI styles and behaviour
 |-- template-landing.php    # WordPress page template
 `-- assets/                 # Logo, hero photo, and other static images
     |-- juliancheung-logo.png        # original on black (favicon, README)
     |-- juliancheung-logo-dark.png   # transparent, white lettering (dark mode)
-    |-- juliancheung-logo-light.png  # transparent, ink lettering (light mode, BNI page)
-    `-- hero-julian.png
+    |-- juliancheung-logo-light.png  # transparent, ink lettering (light mode, BNI pages)
+    |-- hero-julian.png
+    `-- bni/                         # Accurova photos (from accurova.com) used on the BNI pages
 ```
 
 ## Status / Roadmap
 
 - [x] Static landing page ready for publishing
 - [x] BNI biography subpage included
+- [x] BNI pages split into Business Profile + 1-to-1 Business Discussion
+- [ ] BNI pages: fill the last-10-customers worksheet, add business email/WhatsApp, F&B and behind-the-scenes studio photos
 - [x] Header CTAs and BNI profile button refined for clearer action
 - [x] WordPress PHP template included
 
@@ -82,6 +87,7 @@ juliancheung-landing/
 
 Versioned loosely as `major.minor` — major for structural/licensing changes, minor for content or feature additions.
 
+- **v2.3 — 2026-12-09** — Rebuilt `/bni-bio` as the BNI Business Profile and added `/bni-121-discussion` (BNI 1-to-1 Business Discussion) from the two-page content pack. Shared `bni.css`/`bni.js`, changeable facts in `bni-content.js`, real Accurova photos with marked placeholders where photos are missing. The $150/hour rate was replaced with a from-S$400 2-hour starting point. `bni-bio-style.css` removed
 - **v2.2 — 2026-12-09** — Transparent logo variants: the nav and ecosystem hub swap between white-lettered (dark) and ink-lettered (light) versions, and the BNI page uses the light one, so the black square is gone
 - **v2.1 — 2026-12-09** — Synced the WordPress template (`template-landing.php` + `landing-style.css`) with the v2.0 page; all content is editable in the PHP content block at the top, and the theme needs `assets/hero-julian.png` and `assets/juliancheung-logo.png`
 - **v2.0 — 2026-12-09** — Rebuilt the page around Julian's personal profile: a more visual, less wordy layout (ecosystem, method, filterable portfolio, journey, roadmap), clickable glowing hero planets that pulse on hover, and a move to the Julian Unified UI design system with light mode. The PIXEL/FRAME/LOGIC/SPARK framework sections and the FAQ were removed
