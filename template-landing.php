@@ -53,8 +53,8 @@ $cred_items = [
     ['num' => '9+',            'label' => 'Years in Photography'],
     ['num' => '11',            'label' => 'Projects in the Portfolio'],
     ['num' => 'BNI',           'label' => 'Crescendo Member'],
-    ['num' => 'Straits Times', 'label' => 'Featured'],
-    ['num' => 'Lianhe Zaobao', 'label' => 'Featured'],
+    ['num' => 'Straits Times', 'label' => 'Client Photos Featured'],
+    ['num' => 'Lianhe Zaobao', 'label' => 'Client Photos Featured'],
 ];
 
 // ── WHO I AM: two halves ────────────────────────────────────
@@ -128,7 +128,7 @@ $ventures = [
     [
         'id' => 'photography', 'icon' => 'camera', 'name' => 'Accurova', 'kicker' => 'Photography & media',
         'stats' => [['900+','Shoots'], ['5.0★','Google rating'], ['9+','Years'], ['678k','Maps views']],
-        'media' => [['trophy','SME500 2026'], ['','Straits Times'], ['','Lianhe Zaobao'], ['','Asia Business Show']],
+        'media' => [['trophy','SME500 2026'], ['','Client photos: Straits Times'], ['','Client photos: Lianhe Zaobao'], ['','Asia Business Show']],
         'chips' => ['Portraits', 'Products', 'Events', 'Cosplay', 'Astro'],
         'cta'   => ['label' => 'Visit Accurova', 'href' => 'https://www.accurova.com', 'external' => true],
     ],
