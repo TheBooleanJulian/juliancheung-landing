@@ -20,6 +20,17 @@
     else host.hidden = true;
   });
 
+  /* WhatsApp links: prefill a message saying which page and button it came from.
+     data-wa = where on the page, data-wa-ask = optional request appended after it. */
+  var page = document.body.getAttribute('data-page') || document.title;
+  $$('[data-wa]').forEach(function (el) {
+    if (!contact.whatsapp) return;
+    var msg = "Hi Julian, I'm messaging from your " + page + ' (' + el.getAttribute('data-wa') + ').';
+    var ask = el.getAttribute('data-wa-ask');
+    if (ask) msg += ' ' + ask;
+    el.href = contact.whatsapp + '?text=' + encodeURIComponent(msg);
+  });
+
   var pricing = C.pricing;
   $$('[data-pricing]').forEach(function (el) {
     if (!pricing || !pricing.publish) { el.hidden = true; return; }
