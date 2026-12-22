@@ -40,9 +40,9 @@ A polished personal landing page for Julian Cheung Jun Yan that brings together 
 
 ## Screenshots
 
-![Hero photo used on the landing page](assets/hero-julian.png)
+![Landing page with the interactive orbit of ventures around the portrait](docs/screenshots/landing.png)
 
-_Full-page screenshots coming soon — the images above are the site's actual logo and hero assets._
+![Hero photo used on the landing page](assets/hero-julian.png)
 
 ## Project Structure
 
