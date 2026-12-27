@@ -1,6 +1,6 @@
 /* Julian Cheung landing page: styles for template-landing.php (WordPress).
    Mirrors the inline <style> in index.html; keep the two in sync. Uses Julian Unified UI tokens. */
-/* ── Julian Unified UI tokens (tbj-brand dist/tokens.css) ── */
+/* ── Julian Unified UI tokens (thebooleanjulian-brand dist/tokens.css) ── */
 :root{
   color-scheme:dark light;
   --font-display:"Chakra Petch","Rajdhani",system-ui,sans-serif;
